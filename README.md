@@ -9,7 +9,6 @@
 > Persistent, intelligent memory for AI agents. 56 MCP tools (incl. interactive 3D knowledge graph visualization). Knowledge Graph included in every plan.
 
 [![MCP Registry](https://img.shields.io/badge/MCP-Registry-blue)](https://registry.modelcontextprotocol.io/servers/io.studiomeyer/memory)
-[![MCPize](https://img.shields.io/badge/MCPize-Marketplace-purple)](https://mcpize.com/mcp/studiomeyer-memory)
 [![Glama](https://glama.ai/mcp/servers/studiomeyer-io/studiomeyer-memory/badges/score.svg)](https://glama.ai/mcp/servers/studiomeyer-io/studiomeyer-memory)
 
 ## A note from us
@@ -46,10 +45,6 @@ claude mcp add --transport http memory https://memory.studiomeyer.io/mcp
 npx mcp-remote https://memory.studiomeyer.io/mcp
 ```
 
-### MCPize
-```bash
-npx mcp-remote https://studiomeyer-memory.mcpize.run
-```
 
 ## REST API
 
@@ -156,15 +151,17 @@ The full whitepaper with methodology, run history and per-question results lives
 | Hindsight | 91.4% | 79.7% | published |
 | Zep | 63.8% | — | arXiv 2501.13956 |
 
-**What we are honest about:** in aggregate we sit below Mem0 Managed (93.4%) and Mastra OM with gpt-5-mini (94.87%). Our differentiators are architecture and production behavior — bi-temporal knowledge graph included from the Free tier (Mem0 charges $249/mo for graph features), production-scale stability (Mem0 itself reports 48.6% aggregate / 16.3% temporal at 10M tokens), EU Frankfurt hosting + GDPR, and the live interactive 3D knowledge graph as part of the standard tool surface — verified unique among AI memory SaaS as of April 2026.
+**What we are honest about:** in aggregate we sit below Mem0 Managed (93.4%) and Mastra OM with gpt-5-mini (94.87%). Our differentiators are architecture and production behavior — bi-temporal knowledge graph included from the Free tier (Mem0 charges $249/mo for graph features), production-scale stability (Mem0 itself reports 48.6% aggregate / 16.3% temporal at 10M tokens), EU Nuremberg storage + GDPR, and the live interactive 3D knowledge graph as part of the standard tool surface — verified unique among AI memory SaaS as of April 2026.
 
 ## Pricing
 
+<!-- product-pricing:start -->
 | Plan | Price | Calls/Day | Learnings | Entities | Knowledge Graph | Agentic Search + AI Reranker |
 |------|-------|-----------|-----------|----------|------------------|------------------------------|
-| **Free** | €0 forever | 5,000 | 1,000 | 100 | ✅ | — (simple hybrid search) |
+| **Free** | €0 forever | 5,000 | 1,000 | 100 | ✅ | Simple hybrid search |
 | **Pro** | €9/mo | 50,000 | 25,000 | 1,000 | ✅ | ✅ |
 | **Team** | €19/mo | Unlimited | Unlimited | Unlimited | ✅ | ✅ |
+<!-- product-pricing:end -->
 
 All 56 tools available in every plan — including interactive 3D knowledge graph visualization. Knowledge Graph included from Free.
 
@@ -172,15 +169,49 @@ All 56 tools available in every plan — including interactive 3D knowledge grap
 
 **Compare:** Mem0 charges $249/mo for Graph Memory. We include it from Free.
 
+## Sessions, reads and corrections
+
+Pass a stable `conversationId` with every MCP call in one conversation. Different
+conversations under the same account use separate sessions. `agentId` attributes or
+filters knowledge; it is not a conversation boundary. Clients without
+`conversationId` retain the legacy session behavior.
+
+Use `readOnly: true` on read operations to avoid memory and session mutations.
+`trackUsage: false` on retrieval also disables session bookkeeping and memory
+reinforcement. SaaS request quotas and security accounting still apply. Write
+operations with `readOnly: true` return an error.
+
+Similarity alone does not authorize replacing a fact. Non-identical near matches
+are preserved as separate learnings with update guidance. To correct a fact, call
+`nex_learn_update` with its exact `id` and replacement `content`; short corrections
+are valid. The response reports whether the new embedding was stored or is pending.
+Search rank is a ranking score, not a percentage; abstention reports its reason
+separately from the returned candidates.
+
+To permanently delete one learning, use `nex_learn_archive` with `action: "delete"`,
+the exact `id` and `confirm: true`. Archiving remains reversible; deletion does not.
+
+## Product facts and release checks
+
+[product-manifest.json](product-manifest.json) is generated from the same source
+that enforces server limits and registers MCP tools. The REST collection documents
+REST operations; it is not a collection of one request per MCP tool.
+
+Run `node scripts/sync-product-facts.mjs --check` before publishing documentation.
+On a new server release, export its manifest, run the script without `--check`,
+and review the resulting diff. Daily plan limits are separate from the configurable
+MCP request burst limit (default 60 requests per minute per tenant).
+
 ## Security
 
 - **Magic Link Authentication** — email verification on every sign-in. No passwords stored. You receive a single-use link that expires in 10 minutes. Nobody can access your data without proving email ownership.
 - **OAuth 2.1** with PKCE S256 — latest authentication standard
 - **Own Postgres in the EU** (Hetzner Nuremberg, Germany) — GDPR-ready, no third-party database provider
-- **Row Level Security** — tenant isolation at database level
+- **Tenant-scoped access**: application queries bind data to the authenticated tenant; database RLS is not currently the enforcement layer.
 - **Secret Scanner** — prevents accidental storage of API keys/passwords
 - **Data Export** — `GET /api/export` anytime
-- **Encryption** — at rest (AES-256) and in transit (TLS 1.3)
+- **Transport encryption**: HTTPS for the hosted endpoint.
+- **AI processing**: embeddings and optional model features send relevant content to configured providers. EU database storage does not imply EU-only model processing. Secret scanning is not general PII anonymization.
 
 ## Examples
 
@@ -210,5 +241,4 @@ MIT — see [LICENSE](LICENSE). The memory server is a hosted service — this r
 ## Links
 
 - 🌐 [memory.studiomeyer.io](https://memory.studiomeyer.io)
-- 🏪 [MCPize Marketplace](https://mcpize.com/mcp/studiomeyer-memory)
 - 🏢 [studiomeyer.io](https://studiomeyer.io)

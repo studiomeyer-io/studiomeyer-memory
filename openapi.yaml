@@ -2,7 +2,7 @@ openapi: 3.1.0
 info:
   title: StudioMeyer Memory API
   description: |
-    Persistent, intelligent memory for AI agents. 56 MCP tools (incl. interactive 3D knowledge graph visualization) accessible via REST API.
+    Persistent, intelligent memory for AI agents. 56 MCP tools, including interactive knowledge graph visualization, available through the MCP endpoint. This specification covers the separate REST API subset.
 
     ## Authentication
     All authenticated endpoints require a Bearer token in the `Authorization` header.
@@ -13,10 +13,11 @@ info:
     `https://memory.studiomeyer.io/mcp`
 
     ## Rate Limits
-    - Free: 200 calls/day
-    - Pro (19€/mo): 5,000 calls/day
-    - Team (39€/mo): Unlimited
-  version: 3.21.2
+    - Free (0 EUR/month): 5,000 calls/day
+    - Pro (9 EUR/month): 50,000 calls/day
+    - Team (19 EUR/month): Unlimited calls/day
+    - MCP burst: 60 requests/minute/tenant by default, configurable separately.
+  version: 3.42.0
   contact:
     name: StudioMeyer
     url: https://studiomeyer.io
@@ -27,7 +28,7 @@ info:
 
 servers:
   - url: https://memory.studiomeyer.io
-    description: Production (EU Frankfurt, Germany)
+    description: Production (Hetzner Nuremberg, Germany, EU)
 
 security:
   - BearerAuth: []
@@ -48,7 +49,9 @@ paths:
                 type: object
                 properties:
                   name: { type: string }
-                  version: { type: string }
+                  version: { type: string, description: Server release version }
+                  apiVersion: { type: string, description: REST API contract version }
+                  product: { type: object, description: Generated product manifest }
 
   /api/signup:
     post:
@@ -138,7 +141,7 @@ paths:
     post:
       tags: [Memory]
       summary: Store a Learning
-      description: Duplicate detection built-in (>95% skip, >90% update).
+      description: Exact duplicates are skipped; non-identical similar facts are preserved. Use MCP nex_learn_update with an exact ID for an explicit correction.
       operationId: learn
       requestBody:
         required: true

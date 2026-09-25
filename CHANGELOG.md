@@ -1,3 +1,11 @@
+# 3.42.0 (2026-09-25)
+
+- Align current prices, quotas, hosting and tool registry metadata with the server-generated product manifest.
+- Document explicit corrections, isolated conversations, read-only memory access and confirmed learning deletion.
+- Separate MCP tools from the REST subset and document ranking and abstention honestly.
+- Remove retired MCPize connection instructions and unsupported RLS/encryption claims.
+- Add deterministic documentation drift checks.
+
 # Changelog
 
 ## 1.3.0 (August 2026)

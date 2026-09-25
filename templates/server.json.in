@@ -1,0 +1,13 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.studiomeyer/memory",
+  "title": "StudioMeyer Memory",
+  "description": "Bi-temporal AI memory. {{tool_count}} tools, knowledge graph, semantic search. EU-hosted, free tier.",
+  "version": "{{server_version}}",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://memory.studiomeyer.io/mcp"
+    }
+  ]
+}
