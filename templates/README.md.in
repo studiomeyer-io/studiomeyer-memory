@@ -195,12 +195,23 @@ Both calls must reach the same server process. A client that supports MCP forms
 can connect to `/mcp-confirm`, where the form takes precedence. Marking a
 learning as human-verified (`verified: true`) requires the form.
 
+In the full hosted profile, use `nex_entity_replace` to correct a fact when you
+know its entity and leading keyword. For example, select `Rollout, Thursday`
+on Project Atlas with `keyword: "Rollout"` and propose
+`replacementContent: "Rollout, Friday"`. The whole field before the first
+comma must match, ignoring case and surrounding spaces. A preview returns
+the current fact's ID and text alongside the proposed text. Confirm the
+unique match by form or token as described above. With zero or multiple
+matches, the server returns candidate IDs and text without writing. A
+confirmed successor inherits the core flag. The earlier version remains
+available through `nex_entity_history`.
+
 ## Product facts and release checks
 
 [product-manifest.json](product-manifest.json) is generated from the same source
-that supplies plan limits and the full tool inventory. It includes a bridge available
-only on standalone installations. The hosted catalog excludes this bridge. The
-Postman collection covers REST operations.
+that supplies plan limits and the {{hosted_tool_count}} tools of the full hosted profile.
+The complete server registry has one additional tool, `nex_sm_bridge`, which
+standalone operators can enable. The Postman collection covers REST operations.
 
 Run `node scripts/sync-product-facts.mjs --check` before publishing documentation.
 On a new server release, export its manifest, run the script without `--check`,

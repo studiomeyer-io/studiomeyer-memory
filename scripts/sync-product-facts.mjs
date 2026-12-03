@@ -4,8 +4,9 @@ const root = new URL('../', import.meta.url);
 const read = name => readFileSync(new URL(name, root), 'utf8');
 const manifest = JSON.parse(read('product-manifest.json'));
 if (manifest.tools.count !== manifest.tools.names.length || new Set(manifest.tools.names).size !== manifest.tools.count) throw new Error('Invalid tool registry');
-// The server manifest includes the optional standalone bridge. Hosted /mcp filters it out.
-const hostedToolCount = manifest.tools.names.filter(name => name !== 'nex_sm_bridge').length;
+// The release manifest exports the same catalog as the full hosted MCP profile.
+if (manifest.tools.names.includes('nex_sm_bridge')) throw new Error('Hosted manifest contains the standalone bridge');
+const hostedToolCount = manifest.tools.count;
 const count = value => value < 0 ? 'Unlimited' : value.toLocaleString('en-US');
 const plans = Object.entries(manifest.plans);
 const pricing = [

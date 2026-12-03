@@ -1,3 +1,8 @@
+# 3.63.0 (2026-12-03)
+
+- Added `nex_entity_replace` to the full hosted profile. Preview a single current fact by entity and leading keyword, then confirm by form or single-use token. The successor keeps the core flag and links back to the earlier version.
+- The default hosted catalog now lists 56 tools. The complete registry has 57, including the optional standalone bridge. The directory connector continues to list four tools. Section 2.11 of the German whitepaper gives a worked example. [Whitepaper](https://studiomeyer.io/services/memory/whitepaper)
+
 # 3.62.0 (2026-12-02)
 
 - Controlled entity changes support a preview and a single-use confirmation token on the hosted MCP endpoint. Clients that negotiate a form use it, including for human verification.

@@ -6,7 +6,7 @@
 
 [![smithery badge](https://smithery.ai/badge/cod-gb2l/StudioMeyer-Memory)](https://smithery.ai/servers/cod-gb2l/StudioMeyer-Memory)
 
-> Persistent memory for AI agents. The hosted MCP endpoint lists 55 tools by default, including interactive knowledge graph visualization.
+> Persistent memory for AI agents. The hosted MCP endpoint lists 56 tools by default, including interactive knowledge graph visualization.
 
 [![MCP Registry](https://img.shields.io/badge/MCP-Registry-blue)](https://registry.modelcontextprotocol.io/servers/io.studiomeyer/memory)
 [![Glama](https://glama.ai/mcp/servers/studiomeyer-io/studiomeyer-memory/badges/score.svg)](https://glama.ai/mcp/servers/studiomeyer-io/studiomeyer-memory)
@@ -163,7 +163,7 @@ The [StudioMeyer Memory Whitepaper](https://studiomeyer.io/services/memory/white
 | **Team** | €19/mo | Unlimited | Unlimited | Unlimited | ✅ | ✅ |
 <!-- product-pricing:end -->
 
-Every plan includes the knowledge graph and lists the 55 tools in the default hosted profile. Plan limits apply when the tools run.
+Every plan includes the knowledge graph and lists the 56 tools in the default hosted profile. Plan limits apply when the tools run.
 
 **What's the difference?** Free uses our hybrid search stack (Trigram + FTS + pgvector + Knowledge-Graph traversal + RRF fusion + temporal decay + per-tenant isolation) — fast, deterministic, no LLM cost. Pro+ adds **agentic retrieval**: an iterative completeness check (Haiku LLM) that detects when a complex query (multi-hop, temporal computation, aggregation, list ordering) needs a refined re-query. On LongMemEval-class benchmarks this lifts recall by 5-10pp on the hardest categories.
 
@@ -199,12 +199,23 @@ Both calls must reach the same server process. A client that supports MCP forms
 can connect to `/mcp-confirm`, where the form takes precedence. Marking a
 learning as human-verified (`verified: true`) requires the form.
 
+In the full hosted profile, use `nex_entity_replace` to correct a fact when you
+know its entity and leading keyword. For example, select `Rollout, Thursday`
+on Project Atlas with `keyword: "Rollout"` and propose
+`replacementContent: "Rollout, Friday"`. The whole field before the first
+comma must match, ignoring case and surrounding spaces. A preview returns
+the current fact's ID and text alongside the proposed text. Confirm the
+unique match by form or token as described above. With zero or multiple
+matches, the server returns candidate IDs and text without writing. A
+confirmed successor inherits the core flag. The earlier version remains
+available through `nex_entity_history`.
+
 ## Product facts and release checks
 
 [product-manifest.json](product-manifest.json) is generated from the same source
-that supplies plan limits and the full tool inventory. It includes a bridge available
-only on standalone installations. The hosted catalog excludes this bridge. The
-Postman collection covers REST operations.
+that supplies plan limits and the 56 tools of the full hosted profile.
+The complete server registry has one additional tool, `nex_sm_bridge`, which
+standalone operators can enable. The Postman collection covers REST operations.
 
 Run `node scripts/sync-product-facts.mjs --check` before publishing documentation.
 On a new server release, export its manifest, run the script without `--check`,

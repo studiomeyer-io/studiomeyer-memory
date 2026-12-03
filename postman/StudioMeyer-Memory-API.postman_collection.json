@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "StudioMeyer Memory API",
-    "description": "The default hosted /mcp endpoint lists 55 tools. This collection covers REST requests. Supported data API: https://memory.studiomeyer.io/openapi.json. Get started with POST /api/signup.",
+    "description": "The default hosted /mcp endpoint lists 56 tools. This collection covers REST requests. Supported data API: https://memory.studiomeyer.io/openapi.json. Get started with POST /api/signup.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
