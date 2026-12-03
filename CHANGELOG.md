@@ -1,3 +1,13 @@
+# 3.63.1 (2026-12-03)
+
+- The Quick Start in `nex_guide` now shows how many tools your current
+  connection offers. The full hosted `/mcp` connection offers 56 tools.
+- Removed the standalone `nex_sm_bridge` tool. Agents using the same tenant
+  can read and write shared knowledge with the standard Memory tools.
+- This release updates server dependencies. Hosted clients can continue using
+  their existing connection. For licensed self-hosted installations running
+  Node.js 18, upgrade to Node.js 24 LTS before installing Memory 3.63.1.
+
 # 3.63.0 (2026-12-03)
 
 - Added `nex_entity_replace` to the full hosted profile. Preview a single current fact by entity and leading keyword, then confirm by form or single-use token. The successor keeps the core flag and links back to the earlier version.
