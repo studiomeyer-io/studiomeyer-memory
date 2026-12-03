@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.studiomeyer/memory",
   "title": "StudioMeyer Memory",
-  "description": "Bi-temporal AI memory. 56 tools, knowledge graph, semantic search. EU-hosted, free tier.",
-  "version": "3.42.0",
+  "description": "Bi-temporal AI memory. 55 hosted tools, knowledge graph, semantic search. EU-hosted, free tier.",
+  "version": "3.62.0",
   "remotes": [
     {
       "type": "streamable-http",

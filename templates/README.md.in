@@ -6,7 +6,7 @@
 
 [![smithery badge](https://smithery.ai/badge/cod-gb2l/StudioMeyer-Memory)](https://smithery.ai/servers/cod-gb2l/StudioMeyer-Memory)
 
-> Persistent, intelligent memory for AI agents. {{tool_count}} MCP tools (incl. interactive 3D knowledge graph visualization). Knowledge Graph included in every plan.
+> Persistent memory for AI agents. The hosted MCP endpoint lists {{hosted_tool_count}} tools by default, including interactive knowledge graph visualization.
 
 [![MCP Registry](https://img.shields.io/badge/MCP-Registry-blue)](https://registry.modelcontextprotocol.io/servers/io.studiomeyer/memory)
 [![Glama](https://glama.ai/mcp/servers/studiomeyer-io/studiomeyer-memory/badges/score.svg)](https://glama.ai/mcp/servers/studiomeyer-io/studiomeyer-memory)
@@ -25,7 +25,7 @@ From a small studio in Palma de Mallorca.
 
 StudioMeyer Memory gives AI agents persistent memory across sessions. Instead of starting fresh every conversation, your agents learn, remember, and improve over time.
 
-**{{tool_count}} MCP tools** for learning, search, knowledge graph, session tracking, multi-agent support, contradiction detection, self-improvement — plus interactive 3D visualization (`nex_graph_view`, `nex_recall_timeline`, `nex_session_replay`) via MCP Apps.
+The hosted `/mcp` endpoint defaults to the `admin` tool profile. Smaller tool selections are available at `/mcp?profile=agent` (16 tools) and `/mcp?profile=team` (22 tools). The four tools at `/mcp-directory` are `recall_memory`, `save_memory`, `find_entities` and `get_entity`.
 
 ## Connect in 10 Seconds
 
@@ -84,17 +84,17 @@ curl -X POST https://memory.studiomeyer.io/api/search \
 | `GET` | `/api/export` | Export all data (Markdown) |
 | `POST` | `/api/checkout` | Upgrade plan (Stripe) |
 
-Full API documentation: [openapi.yaml](openapi.yaml)
+The running server publishes its [supported REST data API](https://memory.studiomeyer.io/openapi.json). The [repository reference](openapi.yaml) also describes signup, verification, import and checkout.
 
 ## SDKs
 
-- **OpenAPI Spec:** [openapi.yaml](openapi.yaml) — generate a typed client for any language from the spec.
+Generate a typed client from the [hosted REST OpenAPI specification](https://memory.studiomeyer.io/openapi.json).
 
 ## Features
 
 ### Core Memory
-- **6-phase parallel search** — semantic vectors (`text-embedding-3-large` @ 1024 dims since July 2026), trigram matching, full-text (DE/EN), graph traversal, temporal + contradiction search — fused via Reciprocal Rank Fusion, with optional cross-encoder reranking (Pro) and honest abstention ("I don't know" below the evidence threshold)
-- **Duplicate detection** — 5-factor admission control prevents noise
+- Hybrid search combines semantic vectors (`text-embedding-3-large`, 1,024 dimensions), trigram and full-text matches, graph traversal, time and contradiction signals. When a question names an entity, a topic phase ranks its facts and those of its neighbours by the remaining search terms.
+- Duplicate detection skips identical learning text within the same project and category. Similar entries can be flagged for review.
 - **10 learning categories** — pattern, mistake, insight, research, architecture, and more
 - **Decision logging** — track choices with reasoning for traceability
 
@@ -112,7 +112,7 @@ Full API documentation: [openapi.yaml](openapi.yaml)
 - **FadeMem Adaptive Decay** — important memories fade 6x slower
 - **Confidence Scoring** — 0-1 scores with temporal decay
 - **Bi-temporal Model** — event time + ingestion time
-- **Auto-Consolidation** — merges duplicates, backfills embeddings
+- The dream cycle can consolidate memories. Merging learnings during this cycle requires explicit opt-in. The maintenance tools can also backfill missing embeddings.
 
 ### Multi-Agent
 - **Agent namespaces** — scope memories to specific agents
@@ -138,7 +138,7 @@ Per-category breakdown:
 
 **Caveat for honesty:** S957b ran against memory-server v3.16.10, before the v3.16.11 cross-project search-leak fix landed (LIVE on production since 2 May 2026). The 86% may be 1-3 percentage points inflated by cross-question help. A clean 50q re-run with the fix in place is the next planned wave once cost-control safeguards in the bench script are wired up. Realistic range after the re-run: **78-86%**.
 
-The full whitepaper with methodology, run history and per-question results lives at [studiomeyer.io/services/memory](https://studiomeyer.io/services/memory) and is updated as new validated runs land.
+The [StudioMeyer Memory Whitepaper](https://studiomeyer.io/services/memory/whitepaper) describes the benchmark methods and limitations, retrieval on the knowledge graph and confirmation of changes.
 
 **Reference scores from other vendors (publicly published):**
 
@@ -159,7 +159,7 @@ The full whitepaper with methodology, run history and per-question results lives
 {{pricing_table}}
 <!-- product-pricing:end -->
 
-All {{tool_count}} tools available in every plan — including interactive 3D knowledge graph visualization. Knowledge Graph included from Free.
+Every plan includes the knowledge graph and lists the {{hosted_tool_count}} tools in the default hosted profile. Plan limits apply when the tools run.
 
 **What's the difference?** Free uses our hybrid search stack (Trigram + FTS + pgvector + Knowledge-Graph traversal + RRF fusion + temporal decay + per-tenant isolation) — fast, deterministic, no LLM cost. Pro+ adds **agentic retrieval**: an iterative completeness check (Haiku LLM) that detects when a complex query (multi-hop, temporal computation, aggregation, list ordering) needs a refined re-query. On LongMemEval-class benchmarks this lifts recall by 5-10pp on the hardest categories.
 
@@ -178,20 +178,29 @@ reinforcement. SaaS request quotas and security accounting still apply. Write
 operations with `readOnly: true` return an error.
 
 Similarity alone does not authorize replacing a fact. Non-identical near matches
-are preserved as separate learnings with update guidance. To correct a fact, call
+are preserved as separate learnings with update guidance. To correct a learning, call
 `nex_learn_update` with its exact `id` and replacement `content`; short corrections
 are valid. The response reports whether the new embedding was stored or is pending.
 Search rank is a ranking score, not a percentage; abstention reports its reason
 separately from the returned candidates.
 
 To permanently delete one learning, use `nex_learn_archive` with `action: "delete"`,
-the exact `id` and `confirm: true`. Archiving remains reversible; deletion does not.
+the exact `id` and `confirm: true`. Use the archive action when you need to restore it later.
+
+For controlled changes such as replacing an entity fact or merging entities, request
+a preview with `dryRun: true`. On the stateless `/mcp` endpoint, repeat the same
+change with the returned `confirmToken` and omit `dryRun`. The token works once
+within five minutes for the same account, tool, parameters and selected records.
+Both calls must reach the same server process. A client that supports MCP forms
+can connect to `/mcp-confirm`, where the form takes precedence. Marking a
+learning as human-verified (`verified: true`) requires the form.
 
 ## Product facts and release checks
 
 [product-manifest.json](product-manifest.json) is generated from the same source
-that enforces server limits and registers MCP tools. The REST collection documents
-REST operations; it is not a collection of one request per MCP tool.
+that supplies plan limits and the full tool inventory. It includes a bridge available
+only on standalone installations. The hosted catalog excludes this bridge. The
+Postman collection covers REST operations.
 
 Run `node scripts/sync-product-facts.mjs --check` before publishing documentation.
 On a new server release, export its manifest, run the script without `--check`,
@@ -223,7 +232,7 @@ See the [examples/](examples/) folder:
 
 - **Documentation:** Built-in — call `nex_guide("quickstart")` via MCP
 - **Postman Collection:** [Download](postman/StudioMeyer-Memory-API.postman_collection.json)
-- **OpenAPI Spec:** [openapi.yaml](openapi.yaml)
+- [Hosted REST OpenAPI specification](https://memory.studiomeyer.io/openapi.json)
 - **MCP Registry:** [io.studiomeyer/memory](https://registry.modelcontextprotocol.io/servers/io.studiomeyer/memory)
 
 ## About StudioMeyer

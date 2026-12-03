@@ -1,3 +1,8 @@
+# 3.62.0 (2026-12-02)
+
+- Controlled entity changes support a preview and a single-use confirmation token on the hosted MCP endpoint. Clients that negotiate a form use it, including for human verification.
+- The hosted catalog lists 55 tools by default. The separate directory connector lists four. The [whitepaper](https://studiomeyer.io/services/memory/whitepaper) documents the confirmation flow and retrieval measurements.
+
 # 3.42.0 (2026-09-25)
 
 - Align current prices, quotas, hosting and tool registry metadata with the server-generated product manifest.
