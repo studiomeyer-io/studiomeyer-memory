@@ -215,8 +215,10 @@ limit can still preview a change. Saving a further version requires available ca
 
 [product-manifest.json](product-manifest.json) is generated from the same source
 that supplies plan limits and the 56 tools of the full hosted profile.
-The complete server registry has one additional tool, `nex_sm_bridge`, which
-standalone operators can enable. The Postman collection covers REST operations.
+Standalone and hosted installations share this registry. A stdio client that
+does not support MCP Apps lists one fewer tool. For the negotiated count on
+your connection, open the Quick Start in `nex_guide`. The Postman collection
+covers REST operations.
 
 Run `node scripts/sync-product-facts.mjs --check` before publishing documentation.
 On a new server release, export its manifest, run the script without `--check`,
