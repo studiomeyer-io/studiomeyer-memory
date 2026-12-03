@@ -2,7 +2,7 @@ openapi: 3.1.0
 info:
   title: StudioMeyer Memory API
   description: |
-    Persistent, intelligent memory for AI agents. {{tool_count}} MCP tools, including interactive knowledge graph visualization, available through the MCP endpoint. This specification covers the separate REST API subset.
+    The default hosted MCP endpoint lists {{hosted_tool_count}} tools. This REST reference also covers signup, verification, import and checkout. The running server publishes its supported data API at https://memory.studiomeyer.io/openapi.json.
 
     ## Authentication
     All authenticated endpoints require a Bearer token in the `Authorization` header.
