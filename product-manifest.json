@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "StudioMeyer Memory",
-  "serverVersion": "3.62.0",
+  "serverVersion": "3.63.0",
   "apiVersion": "3.0.0",
   "currency": "EUR",
   "billingInterval": "month",
@@ -138,6 +138,7 @@
       "nex_entity_observe",
       "nex_entity_open",
       "nex_entity_relate",
+      "nex_entity_replace",
       "nex_entity_search",
       "nex_evolve",
       "nex_evolve_status",
@@ -170,7 +171,6 @@
       "nex_session_replay",
       "nex_session_start",
       "nex_skill",
-      "nex_sm_bridge",
       "nex_sprint",
       "nex_summarize",
       "nex_synthesize"
