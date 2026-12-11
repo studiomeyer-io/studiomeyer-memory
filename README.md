@@ -169,6 +169,10 @@ Every plan includes the knowledge graph and lists the 56 tools in the default ho
 
 **Compare:** Mem0 charges $249/mo for Graph Memory. We include it from Free.
 
+## Reading and exporting a project
+
+Memory can return a complete table as a read-only export with a SHA-256 checksum. To deliver part of a graph, select a project or a group of entities and provide an explicit recipient using `audience`. Existing records start as internal. A recipient-specific export includes only explicitly released records and checks their sources. Available formats include JSON and Portable Memory 1.2. [Whitepaper](https://studiomeyer.io/de/services/memory/whitepaper)
+
 ## Sessions, reads and corrections
 
 Pass a stable `conversationId` with every MCP call in one conversation. Different
