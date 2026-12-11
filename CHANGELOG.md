@@ -1,3 +1,7 @@
+# 3.65.0 (2026-12-11)
+
+- `nex_guide` includes the `writing` and `transfer` topics. They cover directed graph relationships, corrections and verification of independently prepared import batches. The full hosted catalog contains 56 tools.
+
 # 3.64.0 (2026-12-11)
 
 - Download a read-only account snapshot or an explicitly released part of the graph. Formats include JSON and Portable Memory 1.2.
