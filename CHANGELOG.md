@@ -1,3 +1,9 @@
+# 3.64.0 (2026-12-11)
+
+- Download a read-only account snapshot or an explicitly released part of the graph. Formats include JSON and Portable Memory 1.2.
+- Read large entities in pages. Preview a quarantine review and correct the project of a decision while retaining its ID and date.
+- Core facts can use available session context and alias-aware search recognizes the entity a question names.
+
 # 3.63.1 (2026-12-03)
 
 - The Quick Start in `nex_guide` now shows how many tools your current
