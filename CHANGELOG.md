@@ -1,3 +1,16 @@
+# 3.78.0 (2026-12-24)
+
+- When you ask about something you said yourself, at least 70 percent of the results are your own turns from imported conversations when that many were found. Facts derived from a conversation no longer push the original turn out of the result.
+- Memory reads a named day in a question: "last Saturday", "last weekend", "letzten Donnerstag" and holidays with a fixed date such as "on Valentine's Day". Turns from conversations of that time count more.
+- On Pro and Team, the follow-up search also starts for a request for advice and for a question that names a number of items, such as "the two hobbies".
+- Hits from imported conversations carry the weekday and the distance in days: `sessionWeekday` and `sessionDaysAgo` on a result, `weekday` and `daysAgo` on a session group.
+
+# 3.77.0 (2026-12-23)
+
+- Pro and Team get two more instruction sheets (skills): `memory-knowledge-graph` for building a connected graph and `memory-hygiene` for curating one. Free keeps three. Clients without a native skills list read them through `nex_guide`.
+- All mails from Memory (sign-in link, welcome, team invitation, cancellation) use the light StudioMeyer layout, and replies reach a person.
+- The checkout page and the welcome mail follow the language you chose when you bought. Before, the welcome mail was always German.
+
 # 3.76.0 (2026-12-23)
 
 - The change log for Team accounts records which API key or app connection wrote a change. Changes from before this release carry no key.

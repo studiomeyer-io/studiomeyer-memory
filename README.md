@@ -210,6 +210,8 @@ Since Memory 3.74.7, `nex_search` can return relevant turns from several importe
 
 Since Memory 3.75.0, a question that needs more than one piece of evidence can get a second search on Pro and Team. When the completeness check is available and names a gap, Memory searches for it and keeps the leading hits of both rounds. Set `agentic: false` to switch the follow-up search off.
 
+Since Memory 3.78.0, `nex_search` reads a named day in the question, such as "last Saturday" or "on Valentine's Day", and hits from imported conversations carry `sessionWeekday` and `sessionDaysAgo`. When you ask about your own history, your own turns keep most of the result window.
+
 Use `secondQuery` with `nex_search` to compare a second phrasing. Both result lists keep their own evidence. If the first hit lacks a requested version, identifier or date, `missing_exact_evidence` tells you to check the source. Use `secondPass: false` to skip additional lookups. A saved search route requires explicit agreement.
 
 When you ask for a recommendation, `nex_search` can return prior failures and contrary evidence separately. Set `countercheck: true` to request it explicitly or `false` to skip it. The original results keep their ranking.
