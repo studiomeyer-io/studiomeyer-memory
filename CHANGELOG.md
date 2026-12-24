@@ -1,3 +1,9 @@
+# 3.79.2 (2026-12-24)
+
+- Searching a large memory takes less time, with the same results in the same order. On our own installation with about 11,700 facts and 10,500 lessons, the median search went from 4.8 to 2.2 seconds.
+- Search stays fast on a server that has been running for a while. Before, it slowed down after the first few searches.
+- A fact in the results always carries the type of its entity, no matter which part of the search found it.
+
 # 3.79.0 (2026-12-24)
 
 - A search often finds the right conversation and the wrong turn of it. When you ask about something you said yourself, the first eight conversations in `sessions` now carry `ownTurns`: your own turns of that conversation in the order you said them, without the ones the results already show. A turn longer than 500 characters is cut and marked `truncated`, and `episodeContext` returns the original. A conversation lists at most eight turns, all conversations together 9,000 characters.
