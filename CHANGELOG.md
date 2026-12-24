@@ -1,3 +1,8 @@
+# 3.79.3 (2026-12-24)
+
+- Suggested relations no longer slow a search down. On our own installation with about 900 entities, a complete `nex_search` call with its suggestions went from 4.0 to 2.5 seconds (median). The suggestions themselves are the same.
+- The server stays responsive for other requests while it works out these suggestions.
+
 # 3.79.2 (2026-12-24)
 
 - Searching a large memory takes less time, with the same results in the same order. On our own installation with about 11,700 facts and 10,500 lessons, the median search went from 4.8 to 2.2 seconds.
