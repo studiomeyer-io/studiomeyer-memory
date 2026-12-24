@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "name": "StudioMeyer Memory",
-  "serverVersion": "3.78.0",
+  "serverVersion": "3.79.0",
   "apiVersion": "3.0.0",
   "currency": "EUR",
   "billingInterval": "month",
