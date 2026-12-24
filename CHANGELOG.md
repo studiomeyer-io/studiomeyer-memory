@@ -1,3 +1,9 @@
+# 3.79.0 (2026-12-24)
+
+- A search often finds the right conversation and the wrong turn of it. When you ask about something you said yourself, the first eight conversations in `sessions` now carry `ownTurns`: your own turns of that conversation in the order you said them, without the ones the results already show. A turn longer than 500 characters is cut and marked `truncated`, and `episodeContext` returns the original. A conversation lists at most eight turns, all conversations together 9,000 characters.
+- `ownTurnsComplete: true` marks a conversation whose results and `ownTurns` together are every turn of yours that this search can see in it. Without the mark the conversation can hold more.
+- `nex_search` with `episodeContext` reads an empty `project` or `agentId` as no filter. A client that sends an empty string for an unset field found no turn before.
+
 # 3.78.0 (2026-12-24)
 
 - When you ask about something you said yourself, at least 70 percent of the results are your own turns from imported conversations when that many were found. Facts derived from a conversation no longer push the original turn out of the result.
