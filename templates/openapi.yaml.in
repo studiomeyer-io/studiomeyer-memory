@@ -2,10 +2,10 @@ openapi: 3.1.0
 info:
   title: StudioMeyer Memory API
   description: |
-    This REST reference covers signup, verification, import and checkout. The running server publishes its supported data API at {{origin}}/openapi.json.
+    This REST reference covers the account, import and checkout. The running server publishes its supported data API at {{origin}}/openapi.json.
 
     ## Authentication
-    Sign up with `POST /api/signup` and verify your email. Send your API key as a Bearer token in the `Authorization` header for authenticated requests.
+    Create an API key in the [portal](https://studiomeyer.io/en/portal/memory#memory-key). Send it as a Bearer token in the `Authorization` header for authenticated requests.
 
     ## MCP
     Connect to `{{endpoint}}` over Streamable HTTP. Run `tools/list` to see which tools your profile and client support.
@@ -54,48 +54,6 @@ paths:
                   version: { type: string, description: Server release version }
                   apiVersion: { type: string, description: REST API contract version }
                   product: { type: object, description: Generated product manifest }
-
-  /api/signup:
-    post:
-      tags: [Public]
-      summary: Create Account
-      security: []
-      operationId: signup
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              required: [email]
-              properties:
-                email: { type: string, format: email }
-      responses:
-        '200':
-          description: Account created
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  success: { type: boolean }
-                  apiKey: { type: string }
-                  tenantId: { type: string, format: uuid }
-                  message: { type: string }
-
-  /api/verify:
-    get:
-      tags: [Public]
-      summary: Verify Email
-      security: []
-      operationId: verifyEmail
-      parameters:
-        - name: token
-          in: query
-          required: true
-          schema: { type: string }
-      responses:
-        '200': { description: Email verified }
 
   /api/account:
     get:
@@ -482,4 +440,4 @@ components:
     BearerAuth:
       type: http
       scheme: bearer
-      description: "API key from POST /api/signup. Keys start with nex_."
+      description: "API key from the StudioMeyer portal. Keys start with nex_."

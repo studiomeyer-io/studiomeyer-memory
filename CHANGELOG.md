@@ -1,3 +1,11 @@
+# 3.80.0 (2026-12-25)
+
+- An account starts when you confirm your email address or sign in with Google, GitHub or Discord. `POST /api/signup` creates neither an account nor a key anymore and answers `410` with the way to sign in. Create keys for scripts in the [portal](https://studiomeyer.io/en/portal/memory#memory-key).
+- When an address is confirmed for the first time, a key that was handed out before the confirmation stops working. Keys from the portal and connected apps stay valid.
+- Keys of newly connected apps expire a day after the app should have renewed them. Apps renew them on their own. If a used renewal token turns up again more than ten minutes later, the connection ends and you connect the app again. Existing connections keep working.
+- The name an app registers with can have up to 100 characters.
+- Pages on `localhost` can no longer call the hosted API from a browser. Scripts and servers are not affected.
+
 # 3.79.3 (2026-12-24)
 
 - Suggested relations no longer slow a search down. On our own installation with about 900 entities, a complete `nex_search` call with its suggestions went from 4.0 to 2.5 seconds (median). The suggestions themselves are the same.
