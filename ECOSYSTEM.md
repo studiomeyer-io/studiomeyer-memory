@@ -6,7 +6,7 @@ Authorize each MCP service with its own credentials.
 
 | Product | Connect | Monthly pricing |
 | --- | --- | --- |
-| **[Memory](https://github.com/studiomeyer-io/studiomeyer-memory)** | `https://memory.studiomeyer.io/mcp` | Free €0, Pro €19, Team €59, Custom on request |
+| **[Memory](https://github.com/studiomeyer-io/studiomeyer-memory)** | `https://memory.studiomeyer.io/mcp-base` | Free €0, Pro €19, Team €59, Custom on request |
 | **[CRM](https://github.com/studiomeyer-io/studiomeyer-crm)** | `https://crm.studiomeyer.io/mcp` | [CRM plans](https://studiomeyer.io/en/services/crm) |
 | **[RAG](https://studiomeyer.io/en/services/rag)** | `https://rag.studiomeyer.io/mcp` | [RAG plans](https://studiomeyer.io/en/services/rag) |
 
@@ -19,7 +19,7 @@ Install everything with one command:
 /plugin marketplace add studiomeyer-io/studiomeyer-marketplace
 ```
 
-119 tools, 21 slash commands, 5 skills, 3 subagents. [Marketplace repo](https://github.com/studiomeyer-io/studiomeyer-marketplace).
+Tools depend on the service, profile and permissions. [Marketplace repo](https://github.com/studiomeyer-io/studiomeyer-marketplace).
 
 ## Open Source Tools
 

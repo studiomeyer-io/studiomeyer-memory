@@ -1,0 +1,101 @@
+# StudioMeyer Memory
+
+[English](README.md) · [KI verbinden](https://studiomeyer.io/de/services/memory#connect) · [Whitepaper](https://studiomeyer.io/de/services/memory/whitepaper) · [PDF](https://studiomeyer.io/whitepapers/memory.pdf)
+
+Speichere eine Projektentscheidung in einem KI-Assistenten und finde sie in einem anderen wieder. StudioMeyer Memory hält Fakten, frühere Fassungen und ihre Verbindungen in einem gemeinsamen Wissensgraphen fest.
+
+## Welche Variante passt?
+
+StudioMeyer Memory ist der gehostete Dienst für mehrere Geräte und Agenten mit demselben Konto. Für ein einzelnes Gerät gibt es [local-memory-mcp](https://github.com/studiomeyer-io/local-memory-mcp), einen lokalen MCP-Server mit SQLite und MIT-Lizenz. Beide Produkte haben getrennte Datenspeicher.
+
+## Deine KI verbinden
+
+Die öffentliche Schnittstelle nutzt Streamable HTTP mit OAuth 2.1 oder API-Schlüssel. Melde dich mit Google, GitHub, Discord oder per E-Mail an. Bei der Anmeldung per E-Mail kannst du den Link öffnen oder den achtstelligen Code eingeben.
+
+```text
+https://memory.studiomeyer.io/mcp-base
+```
+
+Das Profil `kern` ist der empfohlene Einstieg und steht auch mit Free zur Verfügung. Welche Werkzeuge deine KI sieht, hängt von Profil, Berechtigungen und MCP-App-Unterstützung ab. Mit `tools/list` kannst du die tatsächlich verfügbaren Werkzeuge abrufen.
+
+| Profil | Serveradresse | Ohne MCP Apps | Mit MCP Apps |
+| --- | --- | ---: | ---: |
+| `kern` | `https://memory.studiomeyer.io/mcp-base` | 10 | 12 |
+| `pflege` | `https://memory.studiomeyer.io/mcp?profile=pflege` | 18 | 20 |
+| `admin` | `https://memory.studiomeyer.io/mcp` | 56 | 56 |
+| `directory` | `https://memory.studiomeyer.io/mcp-directory` | 4 | 4 |
+
+`kern` dient zum Finden, Speichern und Korrigieren von Fakten. Für die Pflege von Wissen und früheren Fassungen gibt es `pflege`. `/mcp` ist der vollständige Admin-Katalog und dient auch bestehenden Integrationen. Die Profilwahl erweitert deine Rechte nicht.
+
+### Claude Desktop / Cowork
+
+Öffne in den Einstellungen die Connectors und füge einen eigenen Connector mit der öffentlichen Serveradresse hinzu.
+
+### Claude Code
+
+```bash
+claude mcp add --transport http memory https://memory.studiomeyer.io/mcp-base
+```
+
+### Cursor
+
+Füge in den MCP-Einstellungen einen HTTP-Server mit der öffentlichen Serveradresse hinzu und melde dich im Browser an.
+
+### Grok Bot
+
+Sende diesen Prompt und öffne die Anmeldekarte im Chat.
+
+> Verbinde StudioMeyer Memory für mich unter https://memory.studiomeyer.io/mcp-base und lies nach der Anmeldung den nex_guide.
+
+### ChatGPT
+
+Dein Workspace muss eigene MCP-Server erlauben. Öffne im Web die Plugins, füge einen eigenen MCP-Server hinzu und verwende die öffentliche Serveradresse. Wähle OAuth, prüfe die angeforderten Rechte und melde dich an. Schau anschließend nach, welche Werkzeuge in deinem Chat verfügbar sind.
+
+### Andere Clients mit lokaler Bridge
+
+```bash
+npx mcp-remote https://memory.studiomeyer.io/mcp-base
+```
+
+## Im Alltag nutzen
+
+- Wissen aus mehreren Projekten finden, auch wenn die Suchbegriffe von der gespeicherten Formulierung abweichen.
+- Personen, Werkzeuge, Projekte und Konzepte mit Fakten und gerichteten Beziehungen im Wissensgraphen verbinden.
+- Änderungen mit Gültigkeitszeit und Vorgeschichte nachvollziehen. Widersprüche lassen sich prüfen und veraltete Fakten gezielt korrigieren.
+- Entscheidungen und Erfahrungen über Sitzungen und mehrere Agenten hinweg wiederfinden.
+
+Probiere zum Beispiel „Welche Entscheidungen haben wir beim letzten Projektstart getroffen? Nenne die Quellen und zeige mir, ob etwas inzwischen geändert wurde.“
+
+Verwende `nex_guide` für die Themen `writing` und `transfer`, sofern das Werkzeug in deinem Profil verfügbar ist. Für Details zu Sitzungen, Lesemodus und Korrekturen siehe die [englische Referenz](README.md#sessions-reads-and-corrections).
+
+## REST-API und Beispiele
+
+Im [Memory-Portal](https://studiomeyer.io/de/portal/memory) kannst du einen API-Schlüssel erstellen. Sende ihn bei REST-Anfragen als Bearer-Token. Die [öffentliche OpenAPI-Beschreibung](https://memory.studiomeyer.io/openapi.json), die [API-Referenz](openapi.yaml), die Postman-Sammlung und die [Client-Beispiele](examples/README.md) helfen bei eigenen Integrationen.
+
+Im Portal oder über `POST /api/import` lassen sich ausgewählte Chat-Exporte importieren. Die Vorschau hilft dir beim Prüfen, bevor du Wissen übernimmst. Welche Import- und KI-Funktionen zur Verfügung stehen, hängt von deinem Tarif ab.
+
+## Whitepaper
+
+[Deutsche Langfassung](https://studiomeyer.io/de/services/memory/whitepaper) · [PDF](https://studiomeyer.io/whitepapers/memory.pdf) · [Englische Zusammenfassung](https://studiomeyer.io/en/services/memory/whitepaper)
+
+Das Whitepaper erklärt den Wissensgraphen, die zeitliche Gültigkeit von Fakten und die LongMemEval-Versuche samt Methodik und Grenzen. Die Ergebnisse beziehen sich auf die beschriebenen Testaufbauten.
+
+## Screenshots
+
+![Memory Produktübersicht](assets/screenshots/memory-product-overview.png)
+
+![Wissensgraph](assets/screenshots/memory-knowledge-graph-demo.png)
+
+![MCP-Verbindung](assets/screenshots/memory-mcp-quick-connect.png)
+
+## Hosting und Datenschutz
+
+Der gehostete Dienst nutzt HTTPS und speichert Daten in PostgreSQL bei Hetzner in Nürnberg, Deutschland. Die Anwendung und PostgreSQL Row Level Security begrenzen den Zugriff auf das jeweilige Konto. Embeddings und optionale KI-Funktionen können Inhalte an konfigurierte Modellanbieter außerhalb der EU übermitteln. Siehe die [Datenschutzerklärung](https://studiomeyer.io/de/privacy).
+
+Du kannst deine Kontodaten im Portal exportieren. Die aktuellen Tarife und Grenzen findest du auf der [Produktseite](https://studiomeyer.io/de/services/memory) und im [Produktmanifest](product-manifest.json).
+
+## Über das Projekt
+
+[StudioMeyer](https://studiomeyer.io) betreibt den gehosteten Dienst. Für die Dokumentation und Beispiele in diesem Repository gilt die [MIT-Lizenz](LICENSE).
+
+[Änderungen](CHANGELOG.md) · [Weitere Connectoren](ECOSYSTEM.md) · [MCP-Registry](server.json) · [Sicherheit melden](SECURITY.md)

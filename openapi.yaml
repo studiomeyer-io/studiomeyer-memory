@@ -8,7 +8,7 @@ info:
     Create an API key in the [portal](https://studiomeyer.io/en/portal/memory#memory-key). Send it as a Bearer token in the `Authorization` header for authenticated requests.
 
     ## MCP
-    Connect to `https://memory.studiomeyer.io/mcp` over Streamable HTTP. Run `tools/list` to see which tools your profile and client support.
+    Connect to `https://memory.studiomeyer.io/mcp-base` over Streamable HTTP. Run `tools/list` to see which tools your profile and client support.
 
     ## Monthly prices for new subscriptions
     Free €0, Pro €19, Team €59, Custom on request. Existing subscriptions and lifetime licenses retain their terms.

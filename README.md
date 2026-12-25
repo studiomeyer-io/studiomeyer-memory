@@ -4,6 +4,8 @@
 
 # StudioMeyer Memory
 
+[Deutsch](README.de.md) · [Connect](https://studiomeyer.io/en/services/memory#connect) · [Whitepaper (German PDF)](https://studiomeyer.io/whitepapers/memory.pdf) · [Whitepaper summary (English)](https://studiomeyer.io/en/services/memory/whitepaper)
+
 > Save a project decision in one AI client and find it in another. StudioMeyer Memory keeps facts, earlier versions and their connections in a shared knowledge graph.
 
 [![MCP Registry](https://img.shields.io/badge/MCP-Registry-blue)](https://registry.modelcontextprotocol.io/servers/io.studiomeyer/memory)
@@ -36,6 +38,8 @@ Use Streamable HTTP with an API key or sign in with OAuth 2.1. You can sign in w
 | `pflege` | `https://memory.studiomeyer.io/mcp?profile=pflege` | 18 | 20 |
 | `admin` (default) | `https://memory.studiomeyer.io/mcp` | 56 | 56 |
 | `directory` | `https://memory.studiomeyer.io/mcp-directory` | 4 | 4 |
+
+The product manifest describes the full administrative catalog at `/mcp`. The public registry and the setup instructions use `/mcp-base`.
 
 Use `kern` to search, save and correct facts. Choose `pflege` to review history, merge entries or replay a session. The full `admin` catalog is intended for administrators and existing integrations. Choosing a profile changes the tool list. It grants no additional permissions or paid features. Clients with MCP Apps can display a graph and timeline. The directory connection exposes three read tools and one explicit save action (`find_entities`, `get_entity`, `recall_memory`, `save_memory`).
 

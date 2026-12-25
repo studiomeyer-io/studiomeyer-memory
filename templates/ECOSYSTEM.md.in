@@ -19,7 +19,7 @@ Install everything with one command:
 /plugin marketplace add studiomeyer-io/studiomeyer-marketplace
 ```
 
-119 tools, 21 slash commands, 5 skills, 3 subagents. [Marketplace repo](https://github.com/studiomeyer-io/studiomeyer-marketplace).
+Tools depend on the service, profile and permissions. [Marketplace repo](https://github.com/studiomeyer-io/studiomeyer-marketplace).
 
 ## Open Source Tools
 

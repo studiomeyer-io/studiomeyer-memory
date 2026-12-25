@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "StudioMeyer Memory API",
-    "description": "StudioMeyer Memory REST requests. Create an API key in the portal (https://studiomeyer.io/en/portal/memory#memory-key) and set it as api_key. See https://memory.studiomeyer.io/openapi.json for the supported data API. For MCP, connect to https://memory.studiomeyer.io/mcp and use tools/list to see the tools available to your profile. Monthly prices for new subscriptions · Free €0, Pro €19, Team €59, Custom on request. Existing subscriptions and lifetime licenses retain their terms.",
+    "description": "StudioMeyer Memory REST requests. Create an API key in the portal (https://studiomeyer.io/en/portal/memory#memory-key) and set it as api_key. See https://memory.studiomeyer.io/openapi.json for the supported data API. For MCP, connect to https://memory.studiomeyer.io/mcp-base and use tools/list to see the tools available to your profile. Monthly prices for new subscriptions · Free €0, Pro €19, Team €59, Custom on request. Existing subscriptions and lifetime licenses retain their terms.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
