@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "StudioMeyer Memory API",
-    "description": "StudioMeyer Memory REST requests. Start with POST /api/signup. See https://memory.studiomeyer.io/openapi.json for the supported data API. For MCP, connect to https://memory.studiomeyer.io/mcp and use tools/list to see the tools available to your profile. Monthly prices for new subscriptions · Free €0, Pro €19, Team €59, Custom on request. Existing subscriptions and lifetime licenses retain their terms.",
+    "description": "StudioMeyer Memory REST requests. Create an API key in the portal (https://studiomeyer.io/en/portal/memory#memory-key) and set it as api_key. See https://memory.studiomeyer.io/openapi.json for the supported data API. For MCP, connect to https://memory.studiomeyer.io/mcp and use tools/list to see the tools available to your profile. Monthly prices for new subscriptions · Free €0, Pro €19, Team €59, Custom on request. Existing subscriptions and lifetime licenses retain their terms.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -27,53 +27,6 @@
     {
       "name": "Getting Started",
       "item": [
-        {
-          "name": "Sign Up",
-          "request": {
-            "method": "POST",
-            "body": {
-              "mode": "raw",
-              "raw": "{\"email\":\"you@example.com\"}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{base_url}}/api/signup",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "signup"
-              ]
-            }
-          }
-        },
-        {
-          "name": "Verify Email",
-          "request": {
-            "method": "GET",
-            "url": {
-              "raw": "{{base_url}}/api/verify?token=YOUR_TOKEN",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "verify"
-              ],
-              "query": [
-                {
-                  "key": "token",
-                  "value": "YOUR_TOKEN"
-                }
-              ]
-            }
-          }
-        },
         {
           "name": "API Info",
           "request": {

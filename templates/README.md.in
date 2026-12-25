@@ -68,21 +68,16 @@ npx mcp-remote {{origin}}/mcp-base
 
 ## REST API
 
-To connect a script or custom agent, sign up, verify your email and use the API key as a Bearer token.
+To connect a script or custom agent, sign in to the [portal](https://studiomeyer.io/en/portal/memory#memory-key), create an API key and send it as a Bearer token.
 
 ```bash
-# 1. Sign up
-curl -X POST https://memory.studiomeyer.io/api/signup \
-  -H "Content-Type: application/json" \
-  -d '{"email": "you@example.com"}'
-
-# 2. Store a memory
+# 1. Store a memory
 curl -X POST https://memory.studiomeyer.io/api/learn \
   -H "Authorization: Bearer nex_your_key" \
   -H "Content-Type: application/json" \
   -d '{"category": "insight", "content": "Users prefer dark mode"}'
 
-# 3. Search
+# 2. Search
 curl -X POST https://memory.studiomeyer.io/api/search \
   -H "Authorization: Bearer nex_your_key" \
   -H "Content-Type: application/json" \
@@ -93,7 +88,6 @@ curl -X POST https://memory.studiomeyer.io/api/search \
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| `POST` | `/api/signup` | Create account, get API key |
 | `GET` | `/api/account` | Account info, plan, limits |
 | `POST` | `/api/learn` | Store a learning |
 | `POST` | `/api/search` | Search all knowledge |
@@ -104,7 +98,7 @@ curl -X POST https://memory.studiomeyer.io/api/search \
 | `GET` | `/api/export` | Download a limited Markdown snapshot |
 | `POST` | `/api/checkout` | Upgrade plan (Stripe) |
 
-The running server publishes its [supported REST data API](https://memory.studiomeyer.io/openapi.json). The [repository reference](openapi.yaml) also describes signup, verification, import and checkout.
+The running server publishes its [supported REST data API](https://memory.studiomeyer.io/openapi.json). The [repository reference](openapi.yaml) also describes import and checkout.
 
 ## SDKs
 

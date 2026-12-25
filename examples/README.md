@@ -22,7 +22,7 @@ python -m pip install requests
 python 06-sdk-usage.py
 ```
 
-This example reads the public catalog without signing in. The other examples can write records to your account. For those, [create a key and verify your email](../README.md#rest-api), then set `NEX_API_KEY` in your environment. Use a test account with sample data. Check each file for additional dependencies.
+This example reads the public catalog without signing in. The other examples can write records to your account. For those, [create a key in the portal](../README.md#rest-api), then set `NEX_API_KEY` in your environment. Use a test account with sample data. Check each file for additional dependencies.
 
 The ChatGPT importer sends the selected file to the server for analysis. To preview it, run `python 05-import-chatgpt.py conversations.json`. Add `--import` only when you want to save records.
 
