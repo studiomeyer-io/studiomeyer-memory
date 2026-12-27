@@ -40,7 +40,7 @@ const limits = [
 const routes = {
   kern: '/mcp-base',
   pflege: '/mcp?profile=pflege',
-  admin: new URL(connection.endpoint).pathname,
+  admin: '/mcp',
   directory: '/mcp-directory',
 };
 const profileTable = [

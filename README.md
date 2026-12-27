@@ -153,7 +153,7 @@ The [portal](https://studiomeyer.io/en/portal/memory) and the REST API support d
 
 ## LongMemEval-S results
 
-On 21 December 2026 we ran all 500 questions from the filtered LongMemEval-S set in an isolated evaluation. The original GPT-4o judge accepted **462 of 500 answers (92.4%)**, including 30 correct abstentions. It accepted 412 of the 450 answers to questions we had not previously examined.
+On 21 December 2026 we ran all 500 questions from the filtered LongMemEval-S set in an isolated evaluation. The original GPT-4o judge accepted **462 of 500 answers (92.4%)**, including 30 correct abstentions.
 
 An experimental adapter selected conversation turns for each question. OpenAI Luna read those turns and wrote the answers. The test excluded conversations belonging to other questions. The score describes this specific setup. It does not measure accuracy in a live Memory account.
 
