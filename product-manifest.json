@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "name": "StudioMeyer Memory",
-  "serverVersion": "3.80.0",
+  "serverVersion": "3.83.2",
   "apiVersion": "3.0.0",
   "currency": "EUR",
   "billingInterval": "month",
@@ -521,7 +521,7 @@
   "connection": {
     "protocol": "MCP",
     "transport": "Streamable HTTP",
-    "endpoint": "https://memory.studiomeyer.io/mcp",
+    "endpoint": "https://memory.studiomeyer.io/mcp-base",
     "authentication": [
       "Bearer API key",
       "OAuth 2.1"

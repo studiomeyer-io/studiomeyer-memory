@@ -1,3 +1,37 @@
+# 3.83.2 (2026-12-27)
+
+- When you open an entry without naming a `mode`, `nex_entity_open` now returns the sparse form: the same facts, links and related lessons in about a third of the text. `mode: "standard"` returns the long form with the formatted text and the IDs of links.
+- Searching takes less time, most of all for long questions, with the same results. On a copy of a memory with 10,700 lessons and 13,100 facts, a question between two other sentences took 1.5 instead of 5.2 seconds (median of ten) and a short one 1.3 instead of 2.7. These times come from an installation with a search index that the hosted service cannot use because of its account separation. There the gain comes from computing every similarity only once.
+- Entries with exactly the same similarity now keep a fixed order.
+
+# 3.83.1 (2026-12-27)
+
+- `nex_entity_history` with `mode: "compact"` lists only what changed: each closed fact with its validity, the reason and the fact that followed. The filters `keyword` and `contains` and paging work there as they do in `nex_entity_open`.
+- A question of twelve words or more finds more. The full-text search now asks how many of the words an entry holds and no longer counts every repetition. On 94 long conversations, searched by words alone, 56 instead of 48 percent of the annotated messages reached the first ten hits. An apostrophe or a small "or" no longer counts as a search operator.
+- "What did ChatGPT tell me about my diet?" now looks for the assistant's turns and no longer prefers your own. Memory recognizes a fixed list of sentence forms in German and English.
+- The hosted service runs without root rights on a read-only file system, and server access uses a separate key for each task.
+
+# 3.83.0 (2026-12-26)
+
+- On Pro and Team, sorting by a model no longer pushes the best hits down. In 727 replayed searches, 61 instead of 43 percent of the source messages reached the answer.
+- New topic `answering` in `nex_guide` and new skill `answer-from-memory`, on every plan: how to get from a question to an answer that memory supports, and when the honest answer is that nothing is stored.
+- `nex_entity_open` with `view: "outline"` lists only the keywords, dates and origins of the facts. Read it first when an entry is large, then open the facts you need with `keyword` or `contains`.
+- `mode: "compact"` leaves out what is the same for every fact. The facts themselves are unchanged.
+- The facts of one write are checked together, so saving many facts at once needs fewer model requests.
+
+# 3.82.0 (2026-12-26)
+
+- `nex_recall_timeline` keeps the turns of an imported conversation in the order they were said and shows the session, the date, the number and the speaker of each turn.
+- New filter `speaker` lists what one person said across all imported conversations. `user` covers your own turns.
+- New `mode: "compact"` shows the beginning and the end of each turn. `nex_search` with `episodeContext` opens the original.
+- The base profile reaches the timeline through `nex_search` with `operation: "recall_timeline"`.
+
+# 3.81.0 (2026-12-25)
+
+- A question about the current state, including a follow-up, can keep the matching correction among the results. Questions about an earlier state keep their time scope.
+- `answerEvidence` in `nex_search` links corrections, facts that apply only later and conversation turns to the visible results. A date inside a message stays separate from the date of the conversation.
+- `nex_entity_open` groups dated quotes from conversations in `topicTimeline`. If a filter could hide a correction, `revisionHint` says so.
+
 # 3.80.0 (2026-12-25)
 
 - An account starts when you confirm your email address or sign in with Google, GitHub or Discord. `POST /api/signup` creates neither an account nor a key anymore and answers `410` with the way to sign in. Create keys for scripts in the [portal](https://studiomeyer.io/en/portal/memory#memory-key).
