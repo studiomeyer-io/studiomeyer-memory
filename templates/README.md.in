@@ -150,9 +150,9 @@ The [portal](https://studiomeyer.io/en/portal/memory) and the REST API support d
 
 On 21 December 2026 we ran all 500 questions from the filtered LongMemEval-S set in an isolated evaluation. The original GPT-4o judge accepted **462 of 500 answers (92.4%)**, including 30 correct abstentions.
 
-An experimental adapter selected conversation turns for each question. OpenAI Luna read those turns and wrote the answers. The test excluded conversations belonging to other questions. The score describes this specific setup. It does not measure accuracy in a live Memory account.
+A hybrid search found the relevant passages. A context selector then built the reader's input from complete original turns, and GPT-6 Luna answered from this selection. The test excluded conversations belonging to other questions. The selector is a function for applications that supply their own conversation turns and call the reader themselves. The hosted service does not offer it as a tool. The score describes this specific setup.
 
-The [Memory whitepaper, chapters 4 and 5](https://studiomeyer.io/whitepapers/memory.pdf) documents the selection method, models, scoring criteria and limitations.
+The [Memory whitepaper](https://studiomeyer.io/whitepapers/memory.pdf) documents the selection method, the models and the judge in section 3.2 and the results by type of question in section 4.3.
 
 ## Pricing
 
