@@ -159,11 +159,11 @@ The [Memory whitepaper, chapters 4 and 5](https://studiomeyer.io/whitepapers/mem
 <!-- product-pricing:start -->
 [Monthly prices for new subscriptions](https://studiomeyer.io/en/services/memory#pricing) · {{monthly_prices}}.
 
-Free and Pro each cover one person. Team includes five people, including the owner. Ask about additional seats at around €12 per person per month. AI agents share the account limits and do not use seats.
+Free and Pro each cover one person. Team includes five people, including the owner. The owner can add up to {{extra_seat_max}} further seats in the portal, €{{extra_seat_eur}} per month each. AI agents share the account limits and do not use seats.
 
 ### Connect your team
 
-1. **Owner.** Sign in to [Memory → Team](https://studiomeyer.io/en/portal/memory/team) with the email you used at checkout. Invite up to four people by email and choose read or edit access. Each pending invitation reserves a seat for seven days. People you add can read the existing knowledge in your Memory.
+1. **Owner.** Sign in to [Memory → Team](https://studiomeyer.io/en/portal/memory/team) with the email you used at checkout. Invite up to four people by email, or more once you have added seats, and choose read or edit access. Each pending invitation reserves a seat for seven days. People you add can read the existing knowledge in your Memory.
 2. **Member.** Open your invitation and accept it in the portal with the invited email address. You do not need your own subscription. [Connect your AI app](https://studiomeyer.io/en/services/memory#connect) using that same address, then choose the team. If you already have a personal connection, reconnect to choose. Personal data in your own Memory stays separate.
 3. **Permissions.** Readers can search and read team knowledge. Editors can also add and change it. After a role change, reconnect your app. Removing a member or leaving a team ends access.
 
@@ -181,6 +181,8 @@ All clients on an account share the default MCP limit of {{burst_limit}} request
 **Free.** Semantic search and storage can use embeddings. Free runs without generative AI or reranking, including when you save facts, import data or end a session.
 
 **Pro and Team.** Saving a fact, previewing or importing data and ending a session can use a language model. Depending on the provider and your settings, search can rerank results or issue a follow-up query. If your profile lists `nex_rerank`, you can also call it separately with a configured provider.
+
+**AI extras.** The check for contradictions, reranking and the analysis of imports use a language model. For these, Pro includes €{{ai_budget_pro}} per month and Team €{{ai_budget_team}}, plus €{{ai_budget_seat}} for each further seat. Once the budget is used up, they pause until the first of the next month (UTC) or run on your own provider key. Saving and searching never count toward it. Accounts without a subscription contract keep their terms.
 
 **Provider keys.** Pro and Team can use their own OpenRouter and Jina keys. The provider bills the key owner for calls made with that key. Hosted embeddings and chat responses in the web portal use separate service credentials. The account field `providerBudget` reports the status of hosted embeddings and language model limits. It does not show a balance or remaining credits.
 

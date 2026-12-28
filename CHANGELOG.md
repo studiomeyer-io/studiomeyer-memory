@@ -1,3 +1,25 @@
+# 3.85.0 (2026-12-28)
+
+- A team can grow beyond five people. The owner adds further seats in the portal, €12 a month each, up to twenty people in all. They belong to the same contract, and the rest of the current month is charged pro rata.
+- If a team has more people than seats, the owner and those who joined first keep their access. The others stay in the team and get back in as soon as a seat is free, without a new invitation.
+- When a renewal is not paid, the plan stays as it is for 14 days. After that the account works like Free until the payment arrives, and in a team only the owner has access until then.
+- After a paid contract has ended, the account is closed for 30 days before it is erased. Until then you can still export your data or book again.
+- The AI extras have a monthly budget of €5 on Pro and €15 on Team, plus €3 for each further seat. They are the check for contradictions, reranking and the analysis of imports. Once the budget is used up, they pause until the first of the next month (UTC) or run on your own provider key. Saving and searching never count. Accounts without a subscription contract keep their terms.
+- You can order the deletion of your account in the portal.
+
+# 3.84.1 (2026-12-28)
+
+- In the map of the portal, a small group of entries now joins the neighbouring theme it has most links with, instead of standing under "no topic yet".
+
+# 3.84.0 (2026-12-28)
+
+- One sign-in covers the portal and Memory.
+- The portal shows a map of your entries with their themes and links. For a question, it shows which facts Memory finds in which order and which outdated statements it left out. From Pro on, you can look at an entry as it was on an earlier day.
+- You can settle contradictions in the portal, on every plan. The statement that no longer holds is closed, not deleted, and you can take a decision back for 15 minutes.
+- New skill `memory-onboarding` and new topic `onboarding` in `nex_guide`. They lead your AI from a connected Memory to a first graph and need only the ten base tools.
+- `nex_decide` reminds the agent of `basisIds` when a decision is saved without them although the project holds facts it could name.
+- The skill `memory-lagestand` is now called `memory-record-status`, with the same text. Refresh an imported copy.
+
 # 3.83.2 (2026-12-27)
 
 - When you open an entry without naming a `mode`, `nex_entity_open` now returns the sparse form: the same facts, links and related lessons in about a third of the text. `mode: "standard"` returns the long form with the formatted text and the IDs of links.

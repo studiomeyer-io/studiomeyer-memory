@@ -22,6 +22,10 @@ const subscriptionPlans = [plans.free, plans.pro, plans.team];
 for (const plan of subscriptionPlans) {
   assert(Number.isFinite(plan.monthlyEur) && plan.monthlyEur >= 0, 'Invalid subscription price');
 }
+const { extraSeat } = plans.team;
+for (const amount of [extraSeat.monthlyEur, extraSeat.max, extraSeat.monthlyAiBudgetEur, plans.pro.monthlyAiBudgetEur, plans.team.monthlyAiBudgetEur]) {
+  assert(Number.isFinite(amount) && amount > 0, 'Invalid seat price or AI budget');
+}
 assert.equal(plans.custom.monthlyEur, null);
 assert.equal(plans.custom.availability, 'on request');
 
@@ -71,6 +75,11 @@ const values = {
   endpoint: new URL(routes.kern, connection.endpoint).href,
   origin: new URL(connection.endpoint).origin,
   server_version: manifest.serverVersion,
+  extra_seat_eur: String(extraSeat.monthlyEur),
+  extra_seat_max: String(extraSeat.max),
+  ai_budget_pro: String(plans.pro.monthlyAiBudgetEur),
+  ai_budget_team: String(plans.team.monthlyAiBudgetEur),
+  ai_budget_seat: String(extraSeat.monthlyAiBudgetEur),
   scopes: manifest.scopes.map(scope => `\`${scope}\``).join(', '),
 };
 function render(name) {
