@@ -1,14 +1,16 @@
+<img src="assets/icon-512.png" alt="StudioMeyer Memory" width="72" />
+
 # StudioMeyer Memory
 
 [English](README.md) · [KI verbinden](https://studiomeyer.io/de/services/memory#connect) · [Whitepaper](https://studiomeyer.io/de/services/memory/whitepaper) · [PDF](https://studiomeyer.io/whitepapers/memory.pdf)
 
-**Die KI, die du verdienst.**
+> **Mehr als ein Gedächtnis. Ein Gehirn für deine KI.**
+>
+> Erkennt Zusammenhänge. Lernt aus Fehlern. Findet Widersprüche.
 
-Heute arbeitest du mit ChatGPT an deinem Projekt. Morgen machst du mit Claude genau dort weiter. Beide nutzen dasselbe Gedächtnis.
+## Ein Gehirn für deine KI
 
-## Memory-Infrastruktur für KI
-
-StudioMeyer Memory ist ein Wissensgraph, den deine KIs gemeinsam nutzen. Deine KI legt für Menschen und Projekte eigene Einträge an und verknüpft damit Fakten und Entscheidungen. Über diese Verbindungen findet sie, was sie gerade braucht, und muss dafür keine ganzen Chatverläufe lesen. Zu jeder Entscheidung kann sie festhalten, wann und warum du sie getroffen hast. Änderst du deine Meinung, bleibt nachvollziehbar, was früher galt und was heute gilt.
+StudioMeyer Memory ist ein Knowledge Graph, den deine KIs gemeinsam nutzen. Deine KI legt für Menschen und Projekte eigene Einträge an und verknüpft damit Fakten und Entscheidungen. Über diese Verbindungen findet sie, was sie gerade braucht, und muss dafür keine ganzen Chatverläufe lesen. Zu jeder Entscheidung kann sie festhalten, wann und warum du sie getroffen hast. Änderst du deine Meinung, bleibt nachvollziehbar, was früher galt und was heute gilt.
 
 | Eingebautes Chatbot-Gedächtnis | StudioMeyer Memory |
 | --- | --- |
@@ -75,7 +77,7 @@ npx mcp-remote https://memory.studiomeyer.io/mcp-base
 ## Im Alltag nutzen
 
 - Wissen aus mehreren Projekten finden, auch wenn die Suchbegriffe von der gespeicherten Formulierung abweichen.
-- Personen, Werkzeuge, Projekte und Konzepte mit Fakten und gerichteten Beziehungen im Wissensgraphen verbinden.
+- Personen, Werkzeuge, Projekte und Konzepte mit Fakten und gerichteten Beziehungen im Knowledge Graph verbinden.
 - Änderungen mit Gültigkeitszeit und Vorgeschichte nachvollziehen. Widersprüche lassen sich prüfen und veraltete Fakten gezielt korrigieren.
 - Entscheidungen und Erfahrungen über Sitzungen und mehrere Agenten hinweg wiederfinden.
 
@@ -93,13 +95,20 @@ Im Portal oder über `POST /api/import` lassen sich ausgewählte Chat-Exporte im
 
 [Deutsche Langfassung](https://studiomeyer.io/de/services/memory/whitepaper) · [PDF](https://studiomeyer.io/whitepapers/memory.pdf) · [Englische Zusammenfassung](https://studiomeyer.io/en/services/memory/whitepaper)
 
-Das Whitepaper erklärt den Wissensgraphen, die zeitliche Gültigkeit von Fakten und die LongMemEval-Versuche samt Methodik und Grenzen. Die Ergebnisse beziehen sich auf die beschriebenen Testaufbauten.
+Das Whitepaper erklärt den Knowledge Graph, die zeitliche Gültigkeit von Fakten und die LongMemEval-Versuche samt Methodik und Grenzen. Die Ergebnisse beziehen sich auf die beschriebenen Testaufbauten.
+
+## Benchmarks
+
+| Benchmark | Ergebnis | Aufbau | Daten |
+| --- | --- | --- | --- |
+| BEAM 100K | 83,9 % | Wertung der BEAM-Autoren mit Teilpunkten, StudioMeyer Memory 3.82.0. 400 Fragen aus 20 Gesprächen. Claude Opus 5.6 hat die Knowledge Graphs geschrieben, GPT-6.2 Sol hat geantwortet, Gemini 3 Flash hat bewertet. | [BEAM-100K-Datensatz auf Hugging Face](https://huggingface.co/datasets/studiomeyer-io/studiomeyer-memory-beam-100k) |
+| LongMemEval-S | 92,4 % (462 von 500) | Gemessen am 21.12.2026 mit einem experimentellen Adapter und bewertet von GPT-4o. | [LongMemEval-S-Ergebnisse](README.md#longmemeval-s-results) |
 
 ## Screenshots
 
 ![Memory Produktübersicht](assets/screenshots/memory-product-overview.png)
 
-![Wissensgraph](assets/screenshots/memory-knowledge-graph-demo.png)
+![Knowledge Graph](assets/screenshots/memory-knowledge-graph-demo.png)
 
 ![MCP-Verbindung](assets/screenshots/memory-mcp-quick-connect.png)
 
@@ -107,12 +116,16 @@ Das Whitepaper erklärt den Wissensgraphen, die zeitliche Gültigkeit von Fakten
 
 Der gehostete Dienst nutzt HTTPS und speichert Daten in PostgreSQL bei Hetzner in Nürnberg, Deutschland. Die Anwendung und PostgreSQL Row Level Security begrenzen den Zugriff auf das jeweilige Konto. Embeddings und optionale KI-Funktionen können Inhalte an konfigurierte Modellanbieter außerhalb der EU übermitteln. Siehe die [Datenschutzerklärung](https://studiomeyer.io/de/privacy).
 
-Du kannst deine Kontodaten im Portal exportieren. Die aktuellen Tarife und Grenzen findest du auf der [Produktseite](https://studiomeyer.io/de/services/memory) und im [Produktmanifest](product-manifest.json).
+Du kannst deine Kontodaten im Portal exportieren. Tarife für StudioMeyer Memory: Free, Pro und Max. Team und Custom gibt es auf Anfrage. Details: [Tarife und Preise](https://studiomeyer.io/de/services/memory#pricing). Die Grenzen findest du auch im [Produktmanifest](product-manifest.json).
 
 ## Über das Projekt
 
-[StudioMeyer](https://studiomeyer.io) hat mit Webdesign angefangen. Was wir mit einer KI schon geklärt hatten, mussten wir der nächsten oft von vorn erklären. Deshalb haben wir ein gemeinsames Gedächtnis entwickelt. Mit jedem Projekt wuchs es weiter, und aus unserem Werkzeug wurde unser Produkt. StudioMeyer betreibt den gehosteten Dienst. Für die Dokumentation und Beispiele in diesem Repository gilt die [MIT-Lizenz](LICENSE).
+[StudioMeyer](https://studiomeyer.io) hat ein gemeinsames Gedächtnis für verschiedene KIs entwickelt. Was wir mit einer KI schon geklärt hatten, mussten wir der nächsten oft von vorn erklären. Mit jedem Projekt wuchs es weiter, und aus unserem Werkzeug wurde unser Produkt. StudioMeyer betreibt den gehosteten Dienst. Für die Dokumentation und Beispiele in diesem Repository gilt die [MIT-Lizenz](LICENSE).
 
 Memory hält fest, was du mit deinen KIs erarbeitest. [StudioMeyer RAG](https://github.com/studiomeyer-io/studiomeyer-rag) durchsucht ganze Dokumente und zeigt die Stelle im Original. [StudioMeyer CRM](https://github.com/studiomeyer-io/studiomeyer-crm) pflegt Kontakte und hält fest, welche Angebote noch offen sind.
 
 [Änderungen](CHANGELOG.md) · [MCP-Registry](server.json) · [Sicherheit melden](SECURITY.md)
+
+---
+
+StudioMeyer · Ein Gehirn für deine KI · [studiomeyer.io](https://studiomeyer.io)

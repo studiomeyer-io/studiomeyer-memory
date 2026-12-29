@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.studiomeyer/memory",
   "title": "StudioMeyer Memory",
-  "description": "Shared AI memory with knowledge graphs, semantic search and tools by profile. Free plan available.",
+  "description": "A brain for your AI. Connects your projects and decisions across ChatGPT, Claude and more.",
   "version": "3.87.0",
   "repository": {
     "url": "https://github.com/studiomeyer-io/studiomeyer-memory",
@@ -10,13 +10,39 @@
   },
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
-      "toolCountsByProfile": {"kern":{"withoutApps":10,"withApps":12},"pflege":{"withoutApps":18,"withApps":20},"admin":{"withoutApps":56,"withApps":56},"directory":{"withoutApps":4,"withApps":4}}
+      "toolCountsByProfile": {
+        "kern": {
+          "withoutApps": 10,
+          "withApps": 12
+        },
+        "pflege": {
+          "withoutApps": 18,
+          "withApps": 20
+        },
+        "admin": {
+          "withoutApps": 56,
+          "withApps": 56
+        },
+        "directory": {
+          "withoutApps": 4,
+          "withApps": 4
+        }
+      }
     }
   },
   "remotes": [
     {
       "type": "streamable-http",
       "url": "https://memory.studiomeyer.io/mcp-base"
+    }
+  ],
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/studiomeyer-io/studiomeyer-memory/main/assets/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
     }
   ]
 }
