@@ -2,7 +2,22 @@
 
 [English](README.md) · [KI verbinden](https://studiomeyer.io/de/services/memory#connect) · [Whitepaper](https://studiomeyer.io/de/services/memory/whitepaper) · [PDF](https://studiomeyer.io/whitepapers/memory.pdf)
 
-Speichere eine Projektentscheidung in einem KI-Assistenten und finde sie in einem anderen wieder. StudioMeyer Memory hält Fakten, frühere Fassungen und ihre Verbindungen in einem gemeinsamen Wissensgraphen fest.
+**Die KI, die du verdienst.**
+
+Heute arbeitest du mit ChatGPT an deinem Projekt. Morgen machst du mit Claude genau dort weiter. Beide nutzen dasselbe Gedächtnis.
+
+## Memory-Infrastruktur für KI
+
+StudioMeyer Memory ist ein Wissensgraph, den deine KIs gemeinsam nutzen. Deine KI legt für Menschen und Projekte eigene Einträge an und verknüpft damit Fakten und Entscheidungen. Über diese Verbindungen findet sie, was sie gerade braucht, und muss dafür keine ganzen Chatverläufe lesen. Zu jeder Entscheidung kann sie festhalten, wann und warum du sie getroffen hast. Änderst du deine Meinung, bleibt nachvollziehbar, was früher galt und was heute gilt.
+
+| Eingebautes Chatbot-Gedächtnis | StudioMeyer Memory |
+| --- | --- |
+| Erinnerungen aus deinen Chats | Wissen aus allen verbundenen Systemen |
+| Nach Gesprächen sortiert | Nach Themen und Projekten verknüpft |
+| Frühere Aussagen im Chatverlauf | Entscheidungen mit Datum und Grund |
+| An den jeweiligen Anbieter gebunden | Du kannst die KI wechseln und weiterarbeiten |
+
+Je länger du mit deiner KI arbeitest, desto weniger musst du ihr erklären.
 
 ## Welche Variante passt?
 
@@ -96,6 +111,8 @@ Du kannst deine Kontodaten im Portal exportieren. Die aktuellen Tarife und Grenz
 
 ## Über das Projekt
 
-[StudioMeyer](https://studiomeyer.io) betreibt den gehosteten Dienst. Für die Dokumentation und Beispiele in diesem Repository gilt die [MIT-Lizenz](LICENSE).
+[StudioMeyer](https://studiomeyer.io) hat mit Webdesign angefangen. Was wir mit einer KI schon geklärt hatten, mussten wir der nächsten oft von vorn erklären. Deshalb haben wir ein gemeinsames Gedächtnis entwickelt. Mit jedem Projekt wuchs es weiter, und aus unserem Werkzeug wurde unser Produkt. StudioMeyer betreibt den gehosteten Dienst. Für die Dokumentation und Beispiele in diesem Repository gilt die [MIT-Lizenz](LICENSE).
 
-[Änderungen](CHANGELOG.md) · [Weitere Connectoren](ECOSYSTEM.md) · [MCP-Registry](server.json) · [Sicherheit melden](SECURITY.md)
+Memory hält fest, was du mit deinen KIs erarbeitest. [StudioMeyer RAG](https://github.com/studiomeyer-io/studiomeyer-rag) durchsucht ganze Dokumente und zeigt die Stelle im Original. [StudioMeyer CRM](https://github.com/studiomeyer-io/studiomeyer-crm) pflegt Kontakte und hält fest, welche Angebote noch offen sind.
+
+[Änderungen](CHANGELOG.md) · [MCP-Registry](server.json) · [Sicherheit melden](SECURITY.md)

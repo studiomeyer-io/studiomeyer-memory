@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "name": "StudioMeyer Memory",
-  "serverVersion": "3.83.2",
+  "serverVersion": "3.86.0",
   "apiVersion": "3.0.0",
   "currency": "EUR",
   "billingInterval": "month",
@@ -34,6 +34,7 @@
       },
       "includedHumanSeats": 1,
       "seatLimitEnforced": false,
+      "monthlyAiBudgetEur": 0,
       "profileLimitEnforced": false,
       "byok": [],
       "providerBudget": {
@@ -62,6 +63,7 @@
       },
       "includedHumanSeats": 1,
       "seatLimitEnforced": false,
+      "monthlyAiBudgetEur": 5,
       "profileLimitEnforced": false,
       "byok": [
         "openrouter",
@@ -94,6 +96,12 @@
       "includedHumanSeats": 5,
       "seatLimitEnforced": true,
       "humanSeats": 5,
+      "extraSeat": {
+        "monthlyEur": 12,
+        "monthlyAiBudgetEur": 3,
+        "max": 15
+      },
+      "monthlyAiBudgetEur": 15,
       "profileLimitEnforced": false,
       "byok": [
         "openrouter",
@@ -356,6 +364,7 @@
     "maxLearnings": "Active learnings",
     "maxObservations": "Current facts. Retained versions and proposals have a separate storage cap of ten times this limit.",
     "dailyApiCalls": "Daily abuse-prevention cap, separate from storage limits and request bursts",
+    "monthlyAiBudgetEur": "Counts what the AI extras (checking contradictions, reranking results, analyzing imports) cost at the model providers in a UTC calendar month. Storing and searching never count. An own provider key is not limited. Accounts without a subscription contract keep their terms.",
     "appsumo": "Lifetime license tiers have separate limits"
   },
   "limitEnforcement": {

@@ -1,16 +1,27 @@
-<!-- studiomeyer-mcp-stack-banner:start -->
-> **Part of the [StudioMeyer MCP Stack](https://studiomeyer.io)** · Built in Mallorca 🌴 · ⭐ if you use it
-<!-- studiomeyer-mcp-stack-banner:end -->
-
 # StudioMeyer Memory
 
 [Deutsch](README.de.md) · [Connect](https://studiomeyer.io/en/services/memory#connect) · [Whitepaper (German PDF)](https://studiomeyer.io/whitepapers/memory.pdf) · [Whitepaper summary (English)](https://studiomeyer.io/en/services/memory/whitepaper)
 
-> Save a project decision in one AI client and find it in another. StudioMeyer Memory keeps facts, earlier versions and their connections in a shared knowledge graph.
+> **The AI you deserve.**
+>
+> Work on a project with ChatGPT today and pick up right where you left off with Claude tomorrow. They share the same memory.
 
 [![MCP Registry](https://img.shields.io/badge/MCP-Registry-blue)](https://registry.modelcontextprotocol.io/servers/io.studiomeyer/memory)
 [![Glama](https://glama.ai/mcp/servers/studiomeyer-io/studiomeyer-memory/badges/score.svg)](https://glama.ai/mcp/servers/studiomeyer-io/studiomeyer-memory)
 [![AllMCPs Verified](https://allmcps.com/api/badge/studiomeyer-memory)](https://allmcps.com/mcp/studiomeyer-memory?verify=312a42bf-cee9-444a-8e57-a27c87942236)
+
+## Memory infrastructure for AI
+
+StudioMeyer Memory is a knowledge graph that your AI assistants share. Your AI creates an entry for each person and project and links facts and decisions to it. It follows those links to find what it needs, so it does not have to read through entire conversations. A decision keeps its date and its reason. If you change your mind, you can still see what applied then and what applies now.
+
+| Built-in chatbot memory | StudioMeyer Memory |
+| --- | --- |
+| Memories from your chats | Knowledge from every connected system |
+| Organized by conversation | Linked by topic and project |
+| Earlier statements in your chat history | Decisions with dates and reasons |
+| Tied to one provider | Switch assistants and keep working |
+
+The longer you work with your AI, the less you have to explain. When you return to a project, it can draw on earlier decisions without a reminder. It keeps a record of what went wrong and how you fixed it. Memory can also flag new information that conflicts with something you saved earlier, and you decide which version to keep.
 
 ## Screenshots
 
@@ -164,11 +175,11 @@ The [Memory whitepaper, chapters 4 and 5](https://studiomeyer.io/whitepapers/mem
 <!-- product-pricing:start -->
 [Monthly prices for new subscriptions](https://studiomeyer.io/en/services/memory#pricing) · Free €0, Pro €19, Team €59, Custom on request.
 
-Free and Pro each cover one person. Team includes five people, including the owner. Ask about additional seats at around €12 per person per month. AI agents share the account limits and do not use seats.
+Free and Pro each cover one person. Team includes five people, including the owner. The owner can add up to 15 further seats in the portal, €12 per month each. AI agents share the account limits and do not use seats.
 
 ### Connect your team
 
-1. **Owner.** Sign in to [Memory → Team](https://studiomeyer.io/en/portal/memory/team) with the email you used at checkout. Invite up to four people by email and choose read or edit access. Each pending invitation reserves a seat for seven days. People you add can read the existing knowledge in your Memory.
+1. **Owner.** Sign in to [Memory → Team](https://studiomeyer.io/en/portal/memory/team) with the email you used at checkout. Invite up to four people by email, or more once you have added seats, and choose read or edit access. Each pending invitation reserves a seat for seven days. People you add can read the existing knowledge in your Memory.
 2. **Member.** Open your invitation and accept it in the portal with the invited email address. You do not need your own subscription. [Connect your AI app](https://studiomeyer.io/en/services/memory#connect) using that same address, then choose the team. If you already have a personal connection, reconnect to choose. Personal data in your own Memory stays separate.
 3. **Permissions.** Readers can search and read team knowledge. Editors can also add and change it. After a role change, reconnect your app. Removing a member or leaving a team ends access.
 
@@ -191,6 +202,8 @@ All clients on an account share the default MCP limit of 60 requests per minute.
 
 **Pro and Team.** Saving a fact, previewing or importing data and ending a session can use a language model. Depending on the provider and your settings, search can rerank results or issue a follow-up query. If your profile lists `nex_rerank`, you can also call it separately with a configured provider.
 
+**AI extras.** The check for contradictions, reranking and the analysis of imports use a language model. For these, Pro includes €5 per month and Team €15, plus €3 for each further seat. Once the budget is used up, they pause until the first of the next month (UTC) or run on your own provider key. Saving and searching never count toward it. Accounts without a subscription contract keep their terms.
+
 **Provider keys.** Pro and Team can use their own OpenRouter and Jina keys. The provider bills the key owner for calls made with that key. Hosted embeddings and chat responses in the web portal use separate service credentials. The account field `providerBudget` reports the status of hosted embeddings and language model limits. It does not show a balance or remaining credits.
 
 All three standard plans support API keys, agent attribution and REST imports. Imported records count toward storage limits. Free and Pro can store up to ten times their active fact allowance across current facts, older versions and proposals. Archived learnings fall outside the active count.
@@ -212,6 +225,8 @@ Since Memory 3.75.0, a question that needs more than one piece of evidence can g
 Since Memory 3.78.0, `nex_search` reads a named day in the question, such as "last Saturday" or "on Valentine's Day", and hits from imported conversations carry `sessionWeekday` and `sessionDaysAgo`. When you ask about your own history, your own turns keep most of the result window.
 
 Since Memory 3.79.0, a question about your own history also shows what else you said in the conversations that matched. The first eight entries of `sessions` carry `ownTurns`, your own turns of that conversation that the results do not already show. `ownTurnsComplete` says that the results and `ownTurns` together are all of your turns this search can see.
+
+Since Memory 3.86.0, `nex_search` answers in the sparse form when a call names no `mode`: the same hits in the same order, without scores and without the second copy of the texts. `mode: "standard"` returns the long form for one call. The answers of `nex_search`, `nex_entity_open`, `nex_entity_history` and `nex_recall_timeline` stay within 32,000 bytes, because many clients cut a longer answer without saying so. A search shortens the texts of its later hits and marks them `truncated: true`. `budget` and `message` say what was shortened or left out, and `episodeContext` still reads an imported message whole. The other three tools end the page, and `hasMore` with `nextObservationOffset` or `nextCursor` leads to the next one. A hit or fact that replaced another one carries `was`, the earlier wording with the time it applied.
 
 Use `secondQuery` with `nex_search` to compare a second phrasing. Both result lists keep their own evidence. If the first hit lacks a requested version, identifier or date, `missing_exact_evidence` tells you to check the source. Use `secondPass: false` to skip additional lookups. A saved search route requires explicit agreement.
 
@@ -300,7 +315,9 @@ See the [examples/](examples/) folder:
 
 ## About StudioMeyer
 
-[StudioMeyer](https://studiomeyer.io) is an AI and design studio based in Palma de Mallorca, working with clients worldwide. We build custom websites and AI infrastructure for small and medium businesses. Production stack on Claude Agent SDK, MCP and n8n, with Sentry, Langfuse and LangGraph for observability and an in-house guard layer.
+[StudioMeyer](https://studiomeyer.io) started out designing websites. We would work something out with one AI and then have to explain it all over again to the next. That is why we developed a memory they could share. Each project added to it, and today the tool we made for ourselves is our product. We are based in Palma de Mallorca. The hosted service runs at Hetzner in Nuremberg, Germany.
+
+Memory keeps what you and your AI work out. [StudioMeyer RAG](https://github.com/studiomeyer-io/studiomeyer-rag) searches full documents and shows the exact passage behind an answer. [StudioMeyer CRM](https://github.com/studiomeyer-io/studiomeyer-crm) keeps contacts, conversations and open deals.
 
 ## License
 
