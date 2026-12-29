@@ -1,3 +1,12 @@
+# 3.86.0 (2026-12-29)
+
+- A search comes back shorter, with the same hits in the same order. When a call names no `mode`, `nex_search` now answers in the sparse form, as `nex_entity_open` has done since 3.83.2. For 42 stored questions on our own memory, all answers together took 431 instead of 1,452 KB. Left out are the scores, the second copy of the texts and values that nearly every hit shares. `mode: "standard"` or `explain: true` returns the long form for one call.
+- A long answer says what is missing. Many clients cut a long tool answer without a word. `nex_search`, `nex_entity_open`, `nex_entity_history` and `nex_recall_timeline` now stay within 32,000 bytes. A search shortens the texts of its later hits first and never leaves out one of the best three. The other three end the page and say how to read on with `hasMore`, `nextObservationOffset` or `nextCursor`. `truncated: true` marks a shortened text, and an imported message can still be read whole with `episodeContext`.
+- A changed value says what it was before. A hit or a fact that replaced another one carries `was`, the earlier wording with the time it applied. "When does Atlas start?" can be answered with "on Friday, it was planned for Thursday" in one call.
+- `nex_entity_history` without a `mode` lists only what changed, the latest change first, and counts the facts that never changed. `mode: "standard"` lists every version in pages of 50.
+- What an AI proposed can be told from what you decided. The writing guide knows the origin `assistant` for a plan or recommendation you have not taken over yet, written as `Proposed <what>, as of <date>: ...`. Once you agree, the AI replaces it with the plain fact.
+- The guide for answering (`nex_guide`, topic `answering`, and the skill `answer-from-memory`) is more exact about questions that take something for granted, about values that changed and about time spans. An installed copy of the skill has to be refreshed.
+
 # 3.85.0 (2026-12-28)
 
 - A team can grow beyond five people. The owner adds further seats in the portal, €12 a month each, up to twenty people in all. They belong to the same contract, and the rest of the current month is charged pro rata.
