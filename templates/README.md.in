@@ -2,7 +2,7 @@
 
 # StudioMeyer Memory
 
-[Deutsch](README.de.md) · [Connect](https://studiomeyer.io/en/services/memory#connect) · [Whitepaper (German PDF)](https://studiomeyer.io/whitepapers/memory.pdf) · [Whitepaper summary (English)](https://studiomeyer.io/en/services/memory/whitepaper)
+[Deutsch](README.de.md) · [Connect](https://studiomeyer.io/en/services/memory#connect) · [Whitepaper](https://studiomeyer.io/en/services/memory/whitepaper) · [PDF](https://studiomeyer.io/whitepapers/memory-en.pdf)
 
 > **More than memory. A brain for your AI.**
 >
@@ -175,7 +175,7 @@ On 21 December 2026 we ran all 500 questions from the filtered LongMemEval-S set
 
 An experimental adapter selected conversation turns for each question. OpenAI Luna read those turns and wrote the answers. The test excluded conversations belonging to other questions. The score describes this specific setup. It does not measure accuracy in a live Memory account.
 
-The [Memory whitepaper, chapters 4 and 5](https://studiomeyer.io/whitepapers/memory.pdf) documents the selection method, models, scoring criteria and limitations.
+Sections 3.2 and 4.3 of the [Memory whitepaper](https://studiomeyer.io/whitepapers/memory-en.pdf) describe the setup and the results.
 
 ## Pricing
 
@@ -207,7 +207,7 @@ All three standard plans support API keys, agent attribution and REST imports. I
 
 ## Reading and exporting a project
 
-Memory can return a complete table as a read-only export with a SHA-256 checksum. To deliver part of a graph, select a project or a group of entities and provide an explicit recipient using `audience`. Existing records start as internal. A recipient-specific export includes only explicitly released records and checks their sources. Available formats include JSON and Portable Memory 1.2. [Whitepaper](https://studiomeyer.io/de/services/memory/whitepaper)
+Memory can return a complete table as a read-only export with a SHA-256 checksum. To deliver part of a graph, select a project or a group of entities and provide an explicit recipient using `audience`. Existing records start as internal. A recipient-specific export includes only explicitly released records and checks their sources. Available formats include JSON and Portable Memory 1.2. Section 2.5 of the [whitepaper](https://studiomeyer.io/whitepapers/memory-en.pdf) explains controlled sharing.
 
 ## Writing facts and transferring memories
 
