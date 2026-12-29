@@ -93,9 +93,9 @@ Im Portal oder über `POST /api/import` lassen sich ausgewählte Chat-Exporte im
 
 ## Whitepaper
 
-[Deutsche Langfassung](https://studiomeyer.io/de/services/memory/whitepaper) · [PDF](https://studiomeyer.io/whitepapers/memory.pdf) · [Englische Zusammenfassung](https://studiomeyer.io/en/services/memory/whitepaper)
+[Überblick](https://studiomeyer.io/de/services/memory/whitepaper) · [PDF auf Deutsch](https://studiomeyer.io/whitepapers/memory.pdf) · [PDF auf Englisch](https://studiomeyer.io/whitepapers/memory-en.pdf)
 
-Das Whitepaper erklärt den Knowledge Graph, die zeitliche Gültigkeit von Fakten und die LongMemEval-Versuche samt Methodik und Grenzen. Die Ergebnisse beziehen sich auf die beschriebenen Testaufbauten.
+Das Whitepaper erklärt den Knowledge Graph, die zeitliche Gültigkeit von Fakten und die Messungen mit BEAM und LongMemEval-S samt Methodik und Grenzen. Die Ergebnisse beziehen sich auf die beschriebenen Testaufbauten.
 
 ## Benchmarks
 
