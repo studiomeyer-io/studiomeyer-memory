@@ -1,3 +1,13 @@
+# 3.86.1 (2026-12-29)
+
+A second review of 3.86.0 found seven small faults in the new answers. None loses data.
+
+- A search in the long form (`mode: "standard"`) stays within 32,000 bytes when its three best hits are long. Their fields, an explanation or a second pass and the indentation could take such an answer to as much as 38,663 bytes. Now the hits that are left get shorter together until the answer fits, never below 300 characters each.
+- `was` no longer names an older fact in place of the one that came directly before. When that one is archived, rejected or waiting for approval, `was` is left out.
+- A title that the sparse timeline shortens carries `truncated: true`.
+- The sentence about the links of a large entity counts against the links the call asked for. It can no longer push an answer one byte over the limit.
+- The description of `mode` in `nex_entity_history` says that the standard form comes in pages.
+
 # 3.86.0 (2026-12-29)
 
 - A search comes back shorter, with the same hits in the same order. When a call names no `mode`, `nex_search` now answers in the sparse form, as `nex_entity_open` has done since 3.83.2. For 42 stored questions on our own memory, all answers together took 431 instead of 1,452 KB. Left out are the scores, the second copy of the texts and values that nearly every hit shares. `mode: "standard"` or `explain: true` returns the long form for one call.
