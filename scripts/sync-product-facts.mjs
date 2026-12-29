@@ -29,18 +29,9 @@ for (const amount of [extraSeat.monthlyEur, extraSeat.max, extraSeat.monthlyAiBu
 assert.equal(plans.custom.monthlyEur, null);
 assert.equal(plans.custom.availability, 'on request');
 
-const prices = subscriptionPlans.map(p => `${p.name} €${p.monthlyEur}`).join(', ') +
-  `, ${plans.custom.name} ${plans.custom.availability}`;
+// Prices are named in one place only: the pricing section of the website.
+const pricing = 'https://studiomeyer.io/en/services/memory#pricing';
 const count = value => value === -1 ? 'Unlimited' : value.toLocaleString('en-US');
-const included = feature => feature ? 'Yes' : 'No';
-const limits = [
-  '| Plan | Entities | Active facts | Active learnings | Requests/day | Automatic reranking | Agentic search |',
-  '| --- | ---: | ---: | ---: | ---: | --- | --- |',
-  ...subscriptionPlans.map(({ name, limits: l, search }) => {
-    const quotas = [l.maxEntities, l.maxObservations, l.maxLearnings, l.maxApiCallsPerDay].map(count);
-    return `| **${name}** | ${quotas.join(' | ')} | ${included(search.reranking)} | ${included(search.agenticSearch)} |`;
-  }),
-].join('\n');
 const routes = {
   kern: '/mcp-base',
   pflege: '/mcp?profile=pflege',
@@ -60,13 +51,10 @@ const rateLines = subscriptionPlans.map(p =>
   `    - ${p.name}: ${count(p.limits.maxApiCallsPerDay)} calls/day`).join('\n');
 
 const values = {
-  monthly_prices: prices,
-  existing_accounts: manifest.existingAccounts,
   profile_table: profileTable,
   profile_counts: JSON.stringify(Object.fromEntries(Object.entries(profiles).map(([name, p]) =>
-    [name, { withoutApps: p.count, withApps: p.withApps.count }]))),
+    [name, { withoutApps: p.count, withApps: p.withApps.count }])), null, 2).replaceAll('\n', '\n      '),
   directory_tools: profiles.directory.names.map(tool => `\`${tool}\``).join(', '),
-  limit_table: limits,
   rate_lines: rateLines,
   burst_limit: String(burstLimit.defaultRequestsPerMinute),
   hosting_country: hosting.country,
@@ -75,11 +63,6 @@ const values = {
   endpoint: new URL(routes.kern, connection.endpoint).href,
   origin: new URL(connection.endpoint).origin,
   server_version: manifest.serverVersion,
-  extra_seat_eur: String(extraSeat.monthlyEur),
-  extra_seat_max: String(extraSeat.max),
-  ai_budget_pro: String(plans.pro.monthlyAiBudgetEur),
-  ai_budget_team: String(plans.team.monthlyAiBudgetEur),
-  ai_budget_seat: String(extraSeat.monthlyAiBudgetEur),
   scopes: manifest.scopes.map(scope => `\`${scope}\``).join(', '),
 };
 function render(name) {
@@ -91,7 +74,7 @@ function render(name) {
 const updates = new Map(['README.md', 'openapi.yaml', 'server.json'].map(name => [name, render(name)]));
 const postmanPath = 'postman/StudioMeyer-Memory-API.postman_collection.json';
 const collection = JSON.parse(read(postmanPath));
-collection.info.description = `StudioMeyer Memory REST requests. Create an API key in the portal (https://studiomeyer.io/en/portal/memory#memory-key) and set it as api_key. See ${values.origin}/openapi.json for the supported data API. For MCP, connect to ${values.endpoint} and use tools/list to see the tools available to your profile. Monthly prices for new subscriptions · ${prices}. ${manifest.existingAccounts}`;
+collection.info.description = `StudioMeyer Memory REST requests. Create an API key in the portal (https://studiomeyer.io/en/portal/memory#memory-key) and set it as api_key. See ${values.origin}/openapi.json for the supported data API. For MCP, connect to ${values.endpoint} and use tools/list to see the tools available to your profile. Plans and prices: ${pricing}`;
 collection.variable.find(v => v.key === 'base_url').value = values.origin;
 const exportRequest = collection.item.flatMap(group => group.item)
   .find(item => item.request.url.raw === '{{base_url}}/api/export');

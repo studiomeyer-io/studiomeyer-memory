@@ -8,7 +8,7 @@
 >
 > Connects the dots. Learns from mistakes. Catches contradictions.
 
-[![MCP Registry](https://img.shields.io/badge/MCP-Registry-blue)](https://registry.modelcontextprotocol.io/servers/io.studiomeyer/memory)
+[![MCP Registry](https://img.shields.io/badge/MCP-Registry-blue)](https://registry.modelcontextprotocol.io/?q=io.studiomeyer%2Fmemory)
 [![Glama](https://glama.ai/mcp/servers/studiomeyer-io/studiomeyer-memory/badges/score.svg)](https://glama.ai/mcp/servers/studiomeyer-io/studiomeyer-memory)
 [![AllMCPs Verified](https://allmcps.com/api/badge/studiomeyer-memory)](https://allmcps.com/mcp/studiomeyer-memory?verify=312a42bf-cee9-444a-8e57-a27c87942236)
 
@@ -315,7 +315,7 @@ See the [examples/](examples/) folder:
 - For built-in help, call `nex_guide` with `{"topic":"quickstart"}` if your profile lists it.
 - **Postman Collection:** [Download](postman/StudioMeyer-Memory-API.postman_collection.json)
 - [Hosted REST OpenAPI specification](https://memory.studiomeyer.io/openapi.json)
-- **MCP Registry:** [io.studiomeyer/memory](https://registry.modelcontextprotocol.io/servers/io.studiomeyer/memory)
+- **MCP Registry:** [io.studiomeyer/memory](https://registry.modelcontextprotocol.io/?q=io.studiomeyer%2Fmemory)
 
 ## About StudioMeyer
 
