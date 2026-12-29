@@ -1,3 +1,10 @@
+# 3.87.0 (2026-12-29)
+
+- A search that loses one of its steps says so with `degraded: true` and names it in `failedPhases`. Before, it could look as if nothing was stored. Ask again before you conclude that something is missing.
+- `nex_entity_open` takes up to 32 names in one call, each up to 300 characters, and returns ten matches per page. Pass `nextNameOffset` as `nameOffset` to read on. A longer list is refused, and the message names the limit.
+- What an AI proposed stays marked as a proposal in the history, in searches of an earlier day and in `was`. `nex_entity_replace` takes `source`, so you can confirm a proposal by its keyword.
+- The limit of 32,000 bytes now covers the whole answer, with notices and diagnostics. If even the smallest page is larger, the error `RESPONSE_TOO_LARGE` asks for a narrower question.
+
 # 3.86.1 (2026-12-29)
 
 A second review of 3.86.0 found seven small faults in the new answers. None loses data.
