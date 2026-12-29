@@ -105,7 +105,7 @@ Das Whitepaper erklärt den Knowledge Graph, die zeitliche Gültigkeit von Fakte
 | BEAM 100K | 83,9 % | Wertung der BEAM-Autoren mit Teilpunkten, StudioMeyer Memory 3.82.0. 400 Fragen aus 20 Gesprächen. Claude Opus 5.6 hat die Knowledge Graphs geschrieben, GPT-6.2 Sol hat geantwortet, Gemini 3 Flash hat bewertet. | [BEAM-100K-Datensatz auf Hugging Face](https://huggingface.co/datasets/studiomeyer-io/studiomeyer-memory-beam-100k) |
 | LongMemEval-S | 92,4 % (462 von 500) | Gemessen am 21.12.2026 mit einem experimentellen Adapter und bewertet von GPT-4o. | [LongMemEval-S-Ergebnisse](README.md#longmemeval-s-results) |
 
-Weitere veröffentlichte Ergebnisse bei BEAM 1M: [MeMoon](https://harnessrouter.ai/memory/beam-1m) 82,2 % und [Mastra](https://mastra.ai/research/observational-memory-beam) 80,6 %. Diese Systeme wurden mit anderen Modellen und Bewertern gemessen, daher sind die Werte nicht direkt vergleichbar.
+Veröffentlichte Ergebnisse bei BEAM 1M: past.dev 90,7 %, Basira 90,6 %, OpenCrawl 89,5 %, Tideline 88,3 %, SillyMemory 86,6 %, Lobu 85,2 %, **StudioMeyer Memory 84,8 %**, MeMoon 82,2 % und Mastra 80,6 % ([Vergleich auf Hugging Face](https://huggingface.co/datasets/studiomeyer-io/studiomeyer-memory-beam-1m#published-results-of-other-memory-systems-on-beam-1m)).
 
 ## Screenshots
 
