@@ -1,16 +1,27 @@
-<!-- studiomeyer-mcp-stack-banner:start -->
-> **Part of the [StudioMeyer MCP Stack](https://studiomeyer.io)** · Built in Mallorca 🌴 · ⭐ if you use it
-<!-- studiomeyer-mcp-stack-banner:end -->
-
 # StudioMeyer Memory
 
 [Deutsch](README.de.md) · [Connect](https://studiomeyer.io/en/services/memory#connect) · [Whitepaper (German PDF)](https://studiomeyer.io/whitepapers/memory.pdf) · [Whitepaper summary (English)](https://studiomeyer.io/en/services/memory/whitepaper)
 
-> Save a project decision in one AI client and find it in another. StudioMeyer Memory keeps facts, earlier versions and their connections in a shared knowledge graph.
+> **The AI you deserve.**
+>
+> Work on a project with ChatGPT today and pick up right where you left off with Claude tomorrow. They share the same memory.
 
 [![MCP Registry](https://img.shields.io/badge/MCP-Registry-blue)](https://registry.modelcontextprotocol.io/servers/io.studiomeyer/memory)
 [![Glama](https://glama.ai/mcp/servers/studiomeyer-io/studiomeyer-memory/badges/score.svg)](https://glama.ai/mcp/servers/studiomeyer-io/studiomeyer-memory)
 [![AllMCPs Verified](https://allmcps.com/api/badge/studiomeyer-memory)](https://allmcps.com/mcp/studiomeyer-memory?verify=312a42bf-cee9-444a-8e57-a27c87942236)
+
+## Memory infrastructure for AI
+
+StudioMeyer Memory is a knowledge graph that your AI assistants share. Your AI creates an entry for each person and project and links facts and decisions to it. It follows those links to find what it needs, so it does not have to read through entire conversations. A decision keeps its date and its reason. If you change your mind, you can still see what applied then and what applies now.
+
+| Built-in chatbot memory | StudioMeyer Memory |
+| --- | --- |
+| Memories from your chats | Knowledge from every connected system |
+| Organized by conversation | Linked by topic and project |
+| Earlier statements in your chat history | Decisions with dates and reasons |
+| Tied to one provider | Switch assistants and keep working |
+
+The longer you work with your AI, the less you have to explain. When you return to a project, it can draw on earlier decisions without a reminder. It keeps a record of what went wrong and how you fixed it. Memory can also flag new information that conflicts with something you saved earlier, and you decide which version to keep.
 
 ## Screenshots
 
@@ -302,7 +313,9 @@ See the [examples/](examples/) folder:
 
 ## About StudioMeyer
 
-[StudioMeyer](https://studiomeyer.io) is an AI and design studio based in Palma de Mallorca, working with clients worldwide. We build custom websites and AI infrastructure for small and medium businesses. Production stack on Claude Agent SDK, MCP and n8n, with Sentry, Langfuse and LangGraph for observability and an in-house guard layer.
+[StudioMeyer](https://studiomeyer.io) started out designing websites. We would work something out with one AI and then have to explain it all over again to the next. That is why we developed a memory they could share. Each project added to it, and today the tool we made for ourselves is our product. We are based in Palma de Mallorca. The hosted service runs at Hetzner in Nuremberg, Germany.
+
+Memory keeps what you and your AI work out. [StudioMeyer RAG](https://github.com/studiomeyer-io/studiomeyer-rag) searches full documents and shows the exact passage behind an answer. [StudioMeyer CRM](https://github.com/studiomeyer-io/studiomeyer-crm) keeps contacts, conversations and open deals.
 
 ## License
 

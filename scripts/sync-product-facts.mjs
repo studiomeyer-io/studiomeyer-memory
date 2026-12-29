@@ -88,7 +88,7 @@ function render(name) {
     return values[key];
   });
 }
-const updates = new Map(['README.md', 'openapi.yaml', 'server.json', 'ECOSYSTEM.md'].map(name => [name, render(name)]));
+const updates = new Map(['README.md', 'openapi.yaml', 'server.json'].map(name => [name, render(name)]));
 const postmanPath = 'postman/StudioMeyer-Memory-API.postman_collection.json';
 const collection = JSON.parse(read(postmanPath));
 collection.info.description = `StudioMeyer Memory REST requests. Create an API key in the portal (https://studiomeyer.io/en/portal/memory#memory-key) and set it as api_key. See ${values.origin}/openapi.json for the supported data API. For MCP, connect to ${values.endpoint} and use tools/list to see the tools available to your profile. Monthly prices for new subscriptions · ${prices}. ${manifest.existingAccounts}`;
