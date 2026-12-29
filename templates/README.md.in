@@ -1,18 +1,20 @@
+<img src="assets/icon-512.png" alt="StudioMeyer Memory" width="72" />
+
 # StudioMeyer Memory
 
 [Deutsch](README.de.md) · [Connect](https://studiomeyer.io/en/services/memory#connect) · [Whitepaper (German PDF)](https://studiomeyer.io/whitepapers/memory.pdf) · [Whitepaper summary (English)](https://studiomeyer.io/en/services/memory/whitepaper)
 
-> **The AI you deserve.**
+> **More than memory. A brain for your AI.**
 >
-> Work on a project with ChatGPT today and pick up right where you left off with Claude tomorrow. They share the same memory.
+> Connects the dots. Learns from mistakes. Catches contradictions.
 
-[![MCP Registry](https://img.shields.io/badge/MCP-Registry-blue)](https://registry.modelcontextprotocol.io/servers/io.studiomeyer/memory)
+[![MCP Registry](https://img.shields.io/badge/MCP-Registry-blue)](https://registry.modelcontextprotocol.io/?q=io.studiomeyer%2Fmemory)
 [![Glama](https://glama.ai/mcp/servers/studiomeyer-io/studiomeyer-memory/badges/score.svg)](https://glama.ai/mcp/servers/studiomeyer-io/studiomeyer-memory)
 [![AllMCPs Verified](https://allmcps.com/api/badge/studiomeyer-memory)](https://allmcps.com/mcp/studiomeyer-memory?verify=312a42bf-cee9-444a-8e57-a27c87942236)
 
-## Memory infrastructure for AI
+## A brain for your AI
 
-StudioMeyer Memory is a knowledge graph that your AI assistants share. Your AI creates an entry for each person and project and links facts and decisions to it. It follows those links to find what it needs, so it does not have to read through entire conversations. A decision keeps its date and its reason. If you change your mind, you can still see what applied then and what applies now.
+StudioMeyer Memory is a knowledge graph that your AI assistants share. Your AI creates an entry for each person and project and links facts and decisions to it. It follows those links to find what it needs, so it does not have to read through entire conversations. A decision keeps its date and its reason. If you change your mind, you can still see what applied then and what applies now. Your knowledge stays. Your AI can change.
 
 | Built-in chatbot memory | StudioMeyer Memory |
 | --- | --- |
@@ -22,6 +24,16 @@ StudioMeyer Memory is a knowledge graph that your AI assistants share. Your AI c
 | Tied to one provider | Switch assistants and keep working |
 
 The longer you work with your AI, the less you have to explain. When you return to a project, it can draw on earlier decisions without a reminder. It keeps a record of what went wrong and how you fixed it. Memory can also flag new information that conflicts with something you saved earlier, and you decide which version to keep.
+
+## Benchmarks
+
+| Benchmark | Result | Setup | Data |
+| --- | --- | --- | --- |
+| BEAM 1M | 84.8 % | Authors' scoring with partial credit, StudioMeyer Memory 3.87.0 (knowledge graphs built with 3.83.0). 700 questions from 35 conversations. GPT-6.2 Sol wrote the knowledge graphs and answered the questions, and Gemini 3 Flash judged the answers. StudioMeyer Memory without the knowledge graph, using only the original messages, scored 83.3 %. | [BEAM 1M dataset on Hugging Face](https://huggingface.co/datasets/studiomeyer-io/studiomeyer-memory-beam-1m) |
+| BEAM 100K | 83.9 % | Authors' scoring with partial credit, StudioMeyer Memory 3.82.0. 400 questions from 20 conversations. Claude Opus 5.6 wrote the knowledge graphs, GPT-6.2 Sol answered, and Gemini 3 Flash judged the answers. | [BEAM 100K dataset on Hugging Face](https://huggingface.co/datasets/studiomeyer-io/studiomeyer-memory-beam-100k) |
+| LongMemEval-S | 92.4 % (462 of 500) | Measured 21 Dec 2026 with an experimental adapter and judged by GPT-4o. | [LongMemEval-S section](#longmemeval-s-results) |
+
+Published BEAM 1M results: past.dev 90.7 %, Basira 90.6 %, OpenCrawl 89.5 %, Tideline 88.3 %, SillyMemory 86.6 %, Lobu 85.2 %, **StudioMeyer Memory 84.8 %**, MeMoon 82.2 % and Mastra 80.6 % ([comparison on Hugging Face](https://huggingface.co/datasets/studiomeyer-io/studiomeyer-memory-beam-1m#published-results-of-other-memory-systems-on-beam-1m)).
 
 ## Screenshots
 
@@ -151,10 +163,10 @@ Generate a typed client from the [hosted REST OpenAPI specification](https://mem
 
 ### Import
 
-The [portal](https://studiomeyer.io/en/portal/memory) and the REST API support different import formats. Portal imports require Pro or Team. All three standard plans support `POST /api/import` with the following options.
+The [portal](https://studiomeyer.io/en/portal/memory) and the REST API support different import formats. Portal imports are available on Pro; see [plans and pricing](https://studiomeyer.io/en/services/memory#pricing) for the other plans. All three standard plans support `POST /api/import` with the following options.
 
 - **5 platforms** · ChatGPT, Claude, Gemini, GitHub Copilot, Perplexity
-- **Optional AI extraction** · Pro and Team can extract entities, learnings, decisions and relations. Set `extractWithLLM` to `false` for basic extraction, including in previews. Free always uses basic extraction.
+- **Optional AI extraction** · Pro can extract entities, learnings, decisions and relations with AI; see [plans and pricing](https://studiomeyer.io/en/services/memory#pricing) for the other plans. Set `extractWithLLM` to `false` for basic extraction, including in previews. Free always uses basic extraction.
 - **Preview mode** · analyze before importing
 
 ## LongMemEval-S results
@@ -168,34 +180,28 @@ The [Memory whitepaper, chapters 4 and 5](https://studiomeyer.io/whitepapers/mem
 ## Pricing
 
 <!-- product-pricing:start -->
-[Monthly prices for new subscriptions](https://studiomeyer.io/en/services/memory#pricing) · {{monthly_prices}}.
-
-Free and Pro each cover one person. Team includes five people, including the owner. The owner can add up to {{extra_seat_max}} further seats in the portal, €{{extra_seat_eur}} per month each. AI agents share the account limits and do not use seats.
+StudioMeyer Memory plans: Free, Pro and Max. Team and Custom are available on request. Details: [plans and pricing](https://studiomeyer.io/en/services/memory#pricing).
 
 ### Connect your team
 
-1. **Owner.** Sign in to [Memory → Team](https://studiomeyer.io/en/portal/memory/team) with the email you used at checkout. Invite up to four people by email, or more once you have added seats, and choose read or edit access. Each pending invitation reserves a seat for seven days. People you add can read the existing knowledge in your Memory.
+1. **Owner.** For a Team plan, [contact StudioMeyer](mailto:hello@studiomeyer.io). Sign in to [Memory → Team](https://studiomeyer.io/en/portal/memory/team), invite people by email and choose read or edit access. Each pending invitation reserves a seat for seven days. People you add can read the existing knowledge in your Memory.
 2. **Member.** Open your invitation and accept it in the portal with the invited email address. You do not need your own subscription. [Connect your AI app](https://studiomeyer.io/en/services/memory#connect) using that same address, then choose the team. If you already have a personal connection, reconnect to choose. Personal data in your own Memory stays separate.
 3. **Permissions.** Readers can search and read team knowledge. Editors can also add and change it. After a role change, reconnect your app. Removing a member or leaving a team ends access.
-
-{{existing_accounts}}
 <!-- product-pricing:end -->
 
 ### Service limits
 
-The current service limits for Free, Pro and Team are listed below. Custom limits follow your contract. Check `GET /api/account` for your limits, access scopes, supported provider keys and whether Memory enforces a separate AI budget on your account.
-
-{{limit_table}}
+The current limits for Free, Pro and Max are listed on the [StudioMeyer Memory page](https://studiomeyer.io/en/services/memory#pricing). Details for Team and Custom are available on request. Check `GET /api/account` for the limits of your account.
 
 All clients on an account share the default MCP limit of {{burst_limit}} requests per minute. Authenticated requests for connection setup and tool discovery also count toward the daily limit. The service records daily usage asynchronously.
 
 **Free.** Semantic search and storage can use embeddings. Free runs without generative AI or reranking, including when you save facts, import data or end a session.
 
-**Pro and Team.** Saving a fact, previewing or importing data and ending a session can use a language model. Depending on the provider and your settings, search can rerank results or issue a follow-up query. If your profile lists `nex_rerank`, you can also call it separately with a configured provider.
+**AI features by plan.** Saving a fact, previewing or importing data and ending a session can use a language model. Depending on your plan, the provider and your settings, search can rerank results or issue a follow-up query; see [plans and pricing](https://studiomeyer.io/en/services/memory#pricing). If your profile lists `nex_rerank`, you can also call it separately with a configured provider.
 
-**AI extras.** The check for contradictions, reranking and the analysis of imports use a language model. For these, Pro includes €{{ai_budget_pro}} per month and Team €{{ai_budget_team}}, plus €{{ai_budget_seat}} for each further seat. Once the budget is used up, they pause until the first of the next month (UTC) or run on your own provider key. Saving and searching never count toward it. Accounts without a subscription contract keep their terms.
+**AI extras.** Memory checks for contradictions, reranks search results and analyzes imports with a language model. See [plans and pricing](https://studiomeyer.io/en/services/memory#pricing) for what each plan includes.
 
-**Provider keys.** Pro and Team can use their own OpenRouter and Jina keys. The provider bills the key owner for calls made with that key. Hosted embeddings and chat responses in the web portal use separate service credentials. The account field `providerBudget` reports the status of hosted embeddings and language model limits. It does not show a balance or remaining credits.
+**Provider keys.** Pro can use its own OpenRouter and Jina keys; see [plans and pricing](https://studiomeyer.io/en/services/memory#pricing) for the other plans. The provider bills the key owner for calls made with that key. Hosted embeddings and chat responses in the web portal use separate service credentials. The account field `providerBudget` reports the status of hosted embeddings and language model limits. It does not show a balance or remaining credits.
 
 All three standard plans support API keys, agent attribution and REST imports. Imported records count toward storage limits. Free and Pro can store up to ten times their active fact allowance across current facts, older versions and proposals. Archived learnings fall outside the active count.
 
@@ -211,7 +217,7 @@ Call `nex_guide` with `{"topic":"writing"}` for dated facts, evidence and direct
 
 Since Memory 3.74.7, `nex_search` can return relevant turns from several imported conversations. The `sessions` field includes the date and a turn number for each listed session. Pass `sessionId` and `turn` inside `episodeContext` to read the original.
 
-Since Memory 3.75.0, a question that needs more than one piece of evidence can get a second search on Pro and Team. When the completeness check is available and names a gap, Memory searches for it and keeps the leading hits of both rounds. Set `agentic: false` to switch the follow-up search off.
+Since Memory 3.75.0, a question that needs more than one piece of evidence can get a second search, depending on your plan (see [plans and pricing](https://studiomeyer.io/en/services/memory#pricing)). When the completeness check is available and names a gap, Memory searches for it and keeps the leading hits of both rounds. Set `agentic: false` to switch the follow-up search off.
 
 Since Memory 3.78.0, `nex_search` reads a named day in the question, such as "last Saturday" or "on Valentine's Day", and hits from imported conversations carry `sessionWeekday` and `sessionDaysAgo`. When you ask about your own history, your own turns keep most of the result window.
 
@@ -304,11 +310,11 @@ See the [examples/](examples/) folder:
 - For built-in help, call `nex_guide` with `{"topic":"quickstart"}` if your profile lists it.
 - **Postman Collection:** [Download](postman/StudioMeyer-Memory-API.postman_collection.json)
 - [Hosted REST OpenAPI specification](https://memory.studiomeyer.io/openapi.json)
-- **MCP Registry:** [io.studiomeyer/memory](https://registry.modelcontextprotocol.io/servers/io.studiomeyer/memory)
+- **MCP Registry:** [io.studiomeyer/memory](https://registry.modelcontextprotocol.io/?q=io.studiomeyer%2Fmemory)
 
 ## About StudioMeyer
 
-[StudioMeyer](https://studiomeyer.io) started out designing websites. We would work something out with one AI and then have to explain it all over again to the next. That is why we developed a memory they could share. Each project added to it, and today the tool we made for ourselves is our product. We are based in Palma de Mallorca. The hosted service runs at {{hosting_provider}} in {{hosting_city}}, {{hosting_country}}.
+[StudioMeyer](https://studiomeyer.io) developed a memory that different AI assistants could share. We would work something out with one AI and then have to explain it all over again to the next. Each project added to it, and today the tool we made for ourselves is our product. The hosted service runs at Hetzner in Nuremberg, Germany.
 
 Memory keeps what you and your AI work out. [StudioMeyer RAG](https://github.com/studiomeyer-io/studiomeyer-rag) searches full documents and shows the exact passage behind an answer. [StudioMeyer CRM](https://github.com/studiomeyer-io/studiomeyer-crm) keeps contacts, conversations and open deals.
 
@@ -320,3 +326,7 @@ The [MIT license](LICENSE) covers the documentation and examples in this reposit
 
 - 🌐 [memory.studiomeyer.io](https://memory.studiomeyer.io)
 - 🏢 [studiomeyer.io](https://studiomeyer.io)
+
+---
+
+StudioMeyer · A brain for your AI · [studiomeyer.io](https://studiomeyer.io)

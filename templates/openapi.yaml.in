@@ -10,8 +10,8 @@ info:
     ## MCP
     Connect to `{{endpoint}}` over Streamable HTTP. Run `tools/list` to see which tools your profile and client support.
 
-    ## Monthly prices for new subscriptions
-    {{monthly_prices}}. {{existing_accounts}}
+    ## Plans
+    StudioMeyer Memory plans: Free, Pro and Max. Team and Custom are available on request. Details: [plans and pricing](https://studiomeyer.io/en/services/memory#pricing).
 
     ## Service limits
 {{rate_lines}}

@@ -1,0 +1,22 @@
+name: Generated files
+
+# README.md, openapi.yaml, server.json and the Postman collection come from
+# templates/ and product-manifest.json. This fails when someone edits the
+# generated file but not its template, so the next run cannot undo the edit.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  templates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Compare generated files with their templates
+        run: node scripts/sync-product-facts.mjs --check
