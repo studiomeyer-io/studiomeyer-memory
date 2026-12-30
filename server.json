@@ -3,7 +3,7 @@
   "name": "io.studiomeyer/memory",
   "title": "StudioMeyer Memory",
   "description": "A brain for your AI. Connects your projects and decisions across ChatGPT, Claude and more.",
-  "version": "3.87.0",
+  "version": "3.88.0",
   "repository": {
     "url": "https://github.com/studiomeyer-io/studiomeyer-memory",
     "source": "github"

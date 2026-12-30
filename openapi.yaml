@@ -16,12 +16,12 @@ info:
     ## Service limits
     - Free: 5,000 calls/day
     - Pro: 50,000 calls/day
-    - Team: Unlimited calls/day
+    - Max: Unlimited calls/day
     - Custom limits follow your contract.
     - The default MCP burst limit is 60 requests per minute per account.
 
     Use `GET /api/account` to check your limits, scopes and provider budget status.
-  version: 3.87.0
+  version: 3.88.0
   contact:
     name: StudioMeyer
     url: https://studiomeyer.io
