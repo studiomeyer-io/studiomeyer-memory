@@ -1,3 +1,9 @@
+# 3.89.0 (unreleased)
+
+- All plans include the shared agent mailbox. Use `nex_delegate` to send a task, read it or reply. Session briefings show open mail.
+- The same `/mcp-base` address serves Free (11 tools), Pro and Max (19 each). Permissions may limit the list. Refresh it after a plan change. A downgrade to Free keeps your messages.
+- The product manifest lists the Free tools by default. Each subscription specifies its `baseProfile`.
+
 # 3.88.0 (2026-12-30)
 
 - New prices for new subscriptions. Pro costs €29 a month or €228 a year, Max costs €149 a month or €1,188 a year. Free stays free. Team and Custom are available on request.

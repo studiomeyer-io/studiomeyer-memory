@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.studiomeyer/memory",
   "title": "StudioMeyer Memory",
-  "description": "A brain for your AI. Connects your projects and decisions across ChatGPT, Claude and more.",
-  "version": "3.88.0",
+  "description": "Shared memory and an agent mailbox on every plan for Claude, ChatGPT and other MCP clients.",
+  "version": "3.89.0",
   "repository": {
     "url": "https://github.com/studiomeyer-io/studiomeyer-memory",
     "source": "github"
@@ -12,12 +12,12 @@
     "io.modelcontextprotocol.registry/publisher-provided": {
       "toolCountsByProfile": {
         "kern": {
-          "withoutApps": 10,
-          "withApps": 12
+          "withoutApps": 11,
+          "withApps": 13
         },
         "pflege": {
-          "withoutApps": 18,
-          "withApps": 20
+          "withoutApps": 19,
+          "withApps": 21
         },
         "admin": {
           "withoutApps": 56,

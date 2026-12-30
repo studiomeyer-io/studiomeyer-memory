@@ -33,16 +33,18 @@ Die öffentliche Schnittstelle nutzt Streamable HTTP mit OAuth 2.1 oder API-Schl
 https://memory.studiomeyer.io/mcp-base
 ```
 
-Das Profil `kern` ist der empfohlene Einstieg und steht auch mit Free zur Verfügung. Welche Werkzeuge deine KI sieht, hängt von Profil, Berechtigungen und MCP-App-Unterstützung ab. Mit `tools/list` kannst du die tatsächlich verfügbaren Werkzeuge abrufen.
+Alle Tarife nutzen dieselbe Adresse. Nach einem Tarifwechsel kannst du die Werkzeugliste neu laden. Welche Werkzeuge deine KI sieht, hängt auch von den erteilten Rechten ab. Mit `tools/list` kannst du die aktuelle Liste abrufen.
 
 | Profil | Serveradresse | Ohne MCP Apps | Mit MCP Apps |
 | --- | --- | ---: | ---: |
-| `kern` | `https://memory.studiomeyer.io/mcp-base` | 10 | 12 |
-| `pflege` | `https://memory.studiomeyer.io/mcp?profile=pflege` | 18 | 20 |
-| `admin` | `https://memory.studiomeyer.io/mcp` | 56 | 56 |
+| `kern` (Free) | `https://memory.studiomeyer.io/mcp-base` | 11 | 13 |
+| `pflege` (Pro, Max) | `https://memory.studiomeyer.io/mcp-base` | 19 | 21 |
+| `admin` | `https://memory.studiomeyer.io/mcp?profile=admin` | 56 | 56 |
 | `directory` | `https://memory.studiomeyer.io/mcp-directory` | 4 | 4 |
 
-`kern` dient zum Finden, Speichern und Korrigieren von Fakten. Für die Pflege von Wissen und früheren Fassungen gibt es `pflege`. `/mcp` ist der vollständige Admin-Katalog und dient auch bestehenden Integrationen. Die Profilwahl erweitert deine Rechte nicht.
+Jeder Tarif enthält den KI-Briefkasten. Über `nex_delegate` kannst du Aufgaben senden, lesen und beantworten. Die angesprochene KI sieht offene Post beim nächsten Sitzungsstart. Alle mit Lesezugriff auf dasselbe Konto können die Nachrichten lesen. Zum Senden und Antworten brauchst du Schreibrechte. Auch beim Wechsel zu Free bleibt die Post erhalten.
+
+Mit `kern` kannst du Fakten suchen, speichern und korrigieren. `pflege` bietet zusätzlich unter anderem den Verlauf und das Zusammenführen von Einträgen. Dafür braucht deine Verbindung auch nach einem Upgrade das Recht `memory:maintain`. Bei Custom gilt das vereinbarte Profil. Bestehende Integrationen mit Adminrechten können weiterhin den vollständigen Katalog abrufen.
 
 ### Claude Desktop / Cowork
 

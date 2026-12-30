@@ -54,18 +54,22 @@ For a single machine, [**local-memory-mcp**](https://github.com/studiomeyer-io/l
 
 ## Connect over MCP
 
-Use Streamable HTTP with an API key or sign in with OAuth 2.1. You can sign in with Google, GitHub, Discord or email. For email sign-in, follow the link or enter the eight-digit code from the same message. Start with `https://memory.studiomeyer.io/mcp-base` as the recommended slim default (10 core tools, also included in the Free plan). For maintenance or the full admin catalog, choose another endpoint below. Your account permissions and client determine which tools you can use. Run `tools/list` on your connection to see the actual list.
+Use Streamable HTTP with an API key or sign in with OAuth 2.1. You can sign in with Google, GitHub, Discord or email. For email sign-in, follow the link or enter the eight-digit code from the same message.
+
+Use `https://memory.studiomeyer.io/mcp-base` on every plan. When you change plans, keep the same address and refresh the tool list. Your permissions still apply. Run `tools/list` to see which tools your connection can use.
 
 | Profile | Endpoint | Without MCP Apps | With MCP Apps |
 | --- | --- | ---: | ---: |
-| `kern` | `https://memory.studiomeyer.io/mcp-base` | 10 | 12 |
-| `pflege` | `https://memory.studiomeyer.io/mcp?profile=pflege` | 18 | 20 |
-| `admin` (default) | `https://memory.studiomeyer.io/mcp` | 56 | 56 |
+| `kern` (Free) | `https://memory.studiomeyer.io/mcp-base` | 11 | 13 |
+| `pflege` (Pro, Max) | `https://memory.studiomeyer.io/mcp-base` | 19 | 21 |
+| `admin` | `https://memory.studiomeyer.io/mcp?profile=admin` | 56 | 56 |
 | `directory` | `https://memory.studiomeyer.io/mcp-directory` | 4 | 4 |
 
-The product manifest describes the full administrative catalog at `/mcp`. The public registry and the setup instructions use `/mcp-base`.
+Every plan includes the agent mailbox. Use `nex_delegate` to send a task, read it or reply. The recipient sees open mail when its next session starts. Anyone with read access to that account can see the messages. Sending and replying require write access. Messages stay available after a downgrade to Free.
 
-Use `kern` to search, save and correct facts. Choose `pflege` to review history, merge entries or replay a session. The full `admin` catalog is intended for administrators and existing integrations. Choosing a profile changes the tool list. It grants no additional permissions or paid features. Clients with MCP Apps can display a graph and timeline. The directory connection exposes three read tools and one explicit save action (`find_entities`, `get_entity`, `recall_memory`, `save_memory`).
+The product manifest lists the Free tools by default. Each subscription's `baseProfile` selects its catalog. Custom accounts follow their agreement. The extra maintenance tools require `memory:maintain` even after an upgrade.
+
+Use `kern` to search, save and correct facts. The `pflege` profile also lets you review history, merge entries and replay sessions. The full `admin` catalog is intended for administrators and existing integrations. Choosing a profile changes the tool list. It grants no additional permissions or paid features. Clients with MCP Apps can display a graph and timeline. The directory connection exposes three read tools and one explicit save action (`find_entities`, `get_entity`, `recall_memory`, `save_memory`).
 
 ### Claude Desktop / Cowork
 In Settings, open Connectors and add this URL.
@@ -263,7 +267,7 @@ To permanently delete one learning, use `nex_learn_archive` with `action: "delet
 the exact `id` and `confirm: true`. Use the archive action when you need to restore it later.
 
 For controlled changes such as replacing an entity fact or merging entities, request
-a preview with `dryRun: true`. On the stateless `/mcp` endpoint, repeat the same
+a preview with `dryRun: true`. On the stateless `/mcp-base` endpoint, repeat the same
 change with the returned `confirmToken` and omit `dryRun`. The token works once
 within five minutes for the same account, tool, parameters and selected records.
 Both calls must reach the same server process. A client that supports MCP forms

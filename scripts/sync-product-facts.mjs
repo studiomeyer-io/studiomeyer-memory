@@ -18,7 +18,16 @@ for (const name of ['kern', 'pflege', 'admin', 'directory']) {
   }
 }
 assert.deepEqual(manifest.tools, profiles[defaultProfile], 'Default tool registry differs from its profile');
+assert.equal(defaultProfile, 'kern');
+assert.equal(connection.endpoint, 'https://memory.studiomeyer.io/mcp-base');
 const subscriptionPlans = [plans.free, plans.pro, plans.max];
+for (const tier of ['free', 'pro', 'max']) {
+  const name = plans[tier].baseProfile;
+  assert.equal(name, tier === 'free' ? 'kern' : 'pflege', tier + ' base profile');
+  for (const list of [profiles[name], profiles[name].withApps]) {
+    assert(list.names.includes('nex_delegate'), 'Mailbox missing from ' + tier);
+  }
+}
 for (const plan of subscriptionPlans) {
   assert(Number.isFinite(plan.monthlyEur) && plan.monthlyEur >= 0, 'Invalid subscription price');
   assert(Number.isFinite(plan.yearlyEur) && plan.yearlyEur >= 0, 'Invalid yearly price');
@@ -35,9 +44,9 @@ for (const plan of [plans.team, plans.custom]) {
 const pricing = 'https://studiomeyer.io/en/services/memory#pricing';
 const count = value => value === -1 ? 'Unlimited' : value.toLocaleString('en-US');
 const routes = {
-  kern: '/mcp-base',
-  pflege: '/mcp?profile=pflege',
-  admin: '/mcp',
+  kern: connection.endpoint,
+  pflege: connection.endpoint,
+  admin: '/mcp?profile=admin',
   directory: '/mcp-directory',
 };
 const profileTable = [
@@ -46,9 +55,15 @@ const profileTable = [
   ...Object.entries(routes).map(([name, path]) => {
     const profile = profiles[name];
     const url = new URL(path, connection.endpoint);
-    return `| \`${name}\`${name === defaultProfile ? ' (default)' : ''} | \`${url}\` | ${profile.count} | ${profile.withApps.count} |`;
+    const tiers = subscriptionPlans.filter(plan => plan.baseProfile === name).map(plan => plan.name);
+    const label = tiers.length ? ` (${tiers.join(', ')})` : '';
+    return `| \`${name}\`${label} | \`${url}\` | ${profile.count} | ${profile.withApps.count} |`;
   }),
 ].join('\n');
+const german = read('README.de.md');
+for (const row of profileTable.split('\n').slice(2)) {
+  assert(german.includes(row), 'Update the German profile table to match ' + row);
+}
 const rateLines = subscriptionPlans.map(p =>
   `    - ${p.name}: ${count(p.limits.maxApiCallsPerDay)} calls/day`).join('\n');
 
@@ -62,7 +77,7 @@ const values = {
   hosting_country: hosting.country,
   hosting_city: hosting.city,
   hosting_provider: hosting.provider,
-  endpoint: new URL(routes.kern, connection.endpoint).href,
+  endpoint: connection.endpoint,
   origin: new URL(connection.endpoint).origin,
   server_version: manifest.serverVersion,
   scopes: manifest.scopes.map(scope => `\`${scope}\``).join(', '),
