@@ -1,3 +1,10 @@
+# 3.88.0 (2026-12-30)
+
+- New prices for new subscriptions. Pro costs €29 a month or €228 a year, Max costs €149 a month or €1,188 a year. Free stays free. Team and Custom are available on request.
+- Pro and Max can be bought directly on [studiomeyer.io](https://studiomeyer.io/en/services/memory#pricing). An AI agent can open the checkout for you, and you confirm the payment at Stripe.
+- Max has no limit on entities, facts, learnings and requests per day.
+- Existing subscriptions and lifetime licenses keep their price and their terms. Endpoints, tools and the API stay as they are.
+
 # 3.87.0 (2026-12-29)
 
 - A search that loses one of its steps says so with `degraded: true` and names it in `failedPhases`. Before, it could look as if nothing was stored. Ask again before you conclude that something is missing.

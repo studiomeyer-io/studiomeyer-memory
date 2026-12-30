@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "name": "StudioMeyer Memory",
-  "serverVersion": "3.87.0",
+  "serverVersion": "3.88.0",
   "apiVersion": "3.0.0",
   "currency": "EUR",
   "billingInterval": "month",
@@ -22,6 +22,8 @@
     "free": {
       "name": "Free",
       "monthlyEur": 0,
+      "yearlyEur": 0,
+      "monthlyEurIfYearly": 0,
       "limits": {
         "maxLearnings": 1000,
         "maxEntities": 100,
@@ -50,7 +52,9 @@
     },
     "pro": {
       "name": "Pro",
-      "monthlyEur": 19,
+      "monthlyEur": 29,
+      "yearlyEur": 228,
+      "monthlyEurIfYearly": 19,
       "limits": {
         "maxLearnings": 25000,
         "maxEntities": 1000,
@@ -80,9 +84,11 @@
         "admin"
       ]
     },
-    "team": {
-      "name": "Team",
-      "monthlyEur": 59,
+    "max": {
+      "name": "Max",
+      "monthlyEur": 149,
+      "yearlyEur": 1188,
+      "monthlyEurIfYearly": 99,
       "limits": {
         "maxLearnings": -1,
         "maxEntities": -1,
@@ -92,14 +98,6 @@
       "search": {
         "reranking": true,
         "agenticSearch": true
-      },
-      "includedHumanSeats": 5,
-      "seatLimitEnforced": true,
-      "humanSeats": 5,
-      "extraSeat": {
-        "monthlyEur": 12,
-        "monthlyAiBudgetEur": 3,
-        "max": 15
       },
       "monthlyAiBudgetEur": 15,
       "profileLimitEnforced": false,
@@ -117,6 +115,11 @@
         "pflege",
         "admin"
       ]
+    },
+    "team": {
+      "name": "Team",
+      "monthlyEur": null,
+      "availability": "on request"
     },
     "custom": {
       "name": "Custom",

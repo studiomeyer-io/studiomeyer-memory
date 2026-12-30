@@ -18,16 +18,18 @@ for (const name of ['kern', 'pflege', 'admin', 'directory']) {
   }
 }
 assert.deepEqual(manifest.tools, profiles[defaultProfile], 'Default tool registry differs from its profile');
-const subscriptionPlans = [plans.free, plans.pro, plans.team];
+const subscriptionPlans = [plans.free, plans.pro, plans.max];
 for (const plan of subscriptionPlans) {
   assert(Number.isFinite(plan.monthlyEur) && plan.monthlyEur >= 0, 'Invalid subscription price');
+  assert(Number.isFinite(plan.yearlyEur) && plan.yearlyEur >= 0, 'Invalid yearly price');
 }
-const { extraSeat } = plans.team;
-for (const amount of [extraSeat.monthlyEur, extraSeat.max, extraSeat.monthlyAiBudgetEur, plans.pro.monthlyAiBudgetEur, plans.team.monthlyAiBudgetEur]) {
-  assert(Number.isFinite(amount) && amount > 0, 'Invalid seat price or AI budget');
+for (const amount of [plans.pro.monthlyAiBudgetEur, plans.max.monthlyAiBudgetEur]) {
+  assert(Number.isFinite(amount) && amount > 0, 'Invalid AI budget');
 }
-assert.equal(plans.custom.monthlyEur, null);
-assert.equal(plans.custom.availability, 'on request');
+for (const plan of [plans.team, plans.custom]) {
+  assert.equal(plan.monthlyEur, null);
+  assert.equal(plan.availability, 'on request');
+}
 
 // Prices are named in one place only: the pricing section of the website.
 const pricing = 'https://studiomeyer.io/en/services/memory#pricing';
