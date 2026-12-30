@@ -1,4 +1,4 @@
-# 3.89.0 (unreleased)
+# 3.89.0 (2026-12-30)
 
 - All plans include the shared agent mailbox. Use `nex_delegate` to send a task, read it or reply. Session briefings show open mail.
 - The same `/mcp-base` address serves Free (11 tools), Pro and Max (19 each). Permissions may limit the list. Refresh it after a plan change. A downgrade to Free keeps your messages.
