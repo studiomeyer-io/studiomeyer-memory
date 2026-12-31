@@ -1,3 +1,11 @@
+# 3.90.0 (2026-12-31)
+
+- Tool descriptions, errors and suggestions name only calls your connection has. On Free and Pro many tools are operations of a listed one, for example `nex_search(operation: "entity_search")`. Refresh the tool list of your client once.
+- On Free, a search with `rerank:true` or `agentic:true` still answers and says in `providerWarnings` that these need Pro or Max.
+- The product manifest lists what Max includes: RAG Max and CRM Pro.
+- Buyers of a subscription sold by Memory get a mail when a payment fails. Everything goes on for 14 days.
+- Endpoints, tools and prices stay as they are.
+
 # 3.89.0 (2026-12-30)
 
 - All plans include the shared agent mailbox. Use `nex_delegate` to send a task, read it or reply. Session briefings show open mail.

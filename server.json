@@ -3,7 +3,7 @@
   "name": "io.studiomeyer/memory",
   "title": "StudioMeyer Memory",
   "description": "Shared memory and an agent mailbox on every plan for Claude, ChatGPT and other MCP clients.",
-  "version": "3.89.0",
+  "version": "3.90.0",
   "repository": {
     "url": "https://github.com/studiomeyer-io/studiomeyer-memory",
     "source": "github"

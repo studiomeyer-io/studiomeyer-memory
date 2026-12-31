@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "name": "StudioMeyer Memory",
-  "serverVersion": "3.89.0",
+  "serverVersion": "3.90.0",
   "apiVersion": "3.0.0",
   "currency": "EUR",
   "billingInterval": "month",
@@ -109,6 +109,10 @@
         "agenticSearch": true
       },
       "monthlyAiBudgetEur": 15,
+      "includes": [
+        "RAG Max",
+        "CRM Pro"
+      ],
       "baseProfile": "pflege",
       "profileLimitEnforced": false,
       "profiles": [
