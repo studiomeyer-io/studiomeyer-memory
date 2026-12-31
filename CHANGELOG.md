@@ -1,3 +1,10 @@
+# 3.91.0 (2026-12-31)
+
+- Two dated facts whose headings only share a word, such as "recommendation", are no longer reported as a conflict.
+- Checking related entities gives the same result for the same writes. With more than eight linked entities the choice used to depend on random IDs.
+- `nex_entity_graph` answers faster on large accounts: 0.9 instead of 51 seconds for 1,200 entities with 24,000 facts.
+- Endpoints, tools and prices stay as they are.
+
 # 3.90.0 (2026-12-31)
 
 - Tool descriptions, errors and suggestions name only calls your connection has. On Free and Pro many tools are operations of a listed one, for example `nex_search(operation: "entity_search")`. Refresh the tool list of your client once.
