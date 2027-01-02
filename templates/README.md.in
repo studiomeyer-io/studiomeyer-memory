@@ -29,9 +29,11 @@ The longer you work with your AI, the less you have to explain. When you return 
 
 | Benchmark | Result | Setup | Data |
 | --- | --- | --- | --- |
-| BEAM 1M | 84.8 % | Authors' scoring with partial credit, StudioMeyer Memory 3.87.0 (knowledge graphs built with 3.83.0). 700 questions from 35 conversations. GPT-6.2 Sol wrote the knowledge graphs and answered the questions, and Gemini 3 Flash judged the answers. StudioMeyer Memory without the knowledge graph, using only the original messages, scored 83.3 %. | [BEAM 1M dataset on Hugging Face](https://huggingface.co/datasets/studiomeyer-io/studiomeyer-memory-beam-1m) |
+| BEAM 1M | 84.8 % | Authors' scoring with partial credit, StudioMeyer Memory 3.87.0 (knowledge graphs built with 3.83.0). 700 questions from 35 conversations. GPT-6.2 Sol wrote the knowledge graphs and answered the questions, and Gemini 3 Flash judged the answers. | [BEAM 1M dataset on Hugging Face](https://huggingface.co/datasets/studiomeyer-io/studiomeyer-memory-beam-1m) |
 | BEAM 100K | 83.9 % | Authors' scoring with partial credit, StudioMeyer Memory 3.82.0. 400 questions from 20 conversations. Claude Opus 5.6 wrote the knowledge graphs, GPT-6.2 Sol answered, and Gemini 3 Flash judged the answers. | [BEAM 100K dataset on Hugging Face](https://huggingface.co/datasets/studiomeyer-io/studiomeyer-memory-beam-100k) |
 | LongMemEval-S | 92.4 % (462 of 500) | Measured 21 Dec 2026 with an experimental adapter and judged by GPT-4o. | [LongMemEval-S section](#longmemeval-s-results) |
+
+Only BEAM 100K compares the same model with and without Memory. GPT-6 Luna scores 69.5% with StudioMeyer Memory and 61.1% with the whole conversation in context and no Memory. With Memory it scores higher in 19 of 20 conversations and reads 77% fewer new tokens per question at the median.
 
 Published BEAM 1M results: past.dev 90.7 %, Basira 90.6 %, OpenCrawl 89.5 %, Tideline 88.3 %, SillyMemory 86.6 %, Lobu 85.2 %, **StudioMeyer Memory 84.8 %**, MeMoon 82.2 % and Mastra 80.6 % ([comparison on Hugging Face](https://huggingface.co/datasets/studiomeyer-io/studiomeyer-memory-beam-1m#published-results-of-other-memory-systems-on-beam-1m)).
 
