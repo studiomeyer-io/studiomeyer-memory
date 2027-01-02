@@ -103,9 +103,11 @@ Das Whitepaper erklärt den Knowledge Graph, die zeitliche Gültigkeit von Fakte
 
 | Benchmark | Ergebnis | Aufbau | Daten |
 | --- | --- | --- | --- |
-| BEAM 1M | 84,8 % | Wertung der BEAM-Autoren mit Teilpunkten, StudioMeyer Memory 3.87.0 (Knowledge Graphs erstellt mit 3.83.0). 700 Fragen aus 35 Gesprächen. GPT-6.2 Sol hat die Knowledge Graphs geschrieben und die Fragen beantwortet, Gemini 3 Flash hat bewertet. StudioMeyer Memory ohne Knowledge Graph, nur mit den Originalnachrichten, erreichte 83,3 %. | [BEAM-1M-Datensatz auf Hugging Face](https://huggingface.co/datasets/studiomeyer-io/studiomeyer-memory-beam-1m) |
+| BEAM 1M | 84,8 % | Wertung der BEAM-Autoren mit Teilpunkten, StudioMeyer Memory 3.87.0 (Knowledge Graphs erstellt mit 3.83.0). 700 Fragen aus 35 Gesprächen. GPT-6.2 Sol hat die Knowledge Graphs geschrieben und die Fragen beantwortet, Gemini 3 Flash hat bewertet. | [BEAM-1M-Datensatz auf Hugging Face](https://huggingface.co/datasets/studiomeyer-io/studiomeyer-memory-beam-1m) |
 | BEAM 100K | 83,9 % | Wertung der BEAM-Autoren mit Teilpunkten, StudioMeyer Memory 3.82.0. 400 Fragen aus 20 Gesprächen. Claude Opus 5.6 hat die Knowledge Graphs geschrieben, GPT-6.2 Sol hat geantwortet, Gemini 3 Flash hat bewertet. | [BEAM-100K-Datensatz auf Hugging Face](https://huggingface.co/datasets/studiomeyer-io/studiomeyer-memory-beam-100k) |
 | LongMemEval-S | 92,4 % (462 von 500) | Gemessen am 21.12.2026 mit einem experimentellen Adapter und bewertet von GPT-4o. | [LongMemEval-S-Ergebnisse](README.md#longmemeval-s-results) |
+
+Nur BEAM 100K vergleicht dasselbe Modell mit und ohne Memory. GPT-6 Luna erreicht mit StudioMeyer Memory 69,5 % und mit dem ganzen Gespräch im Kontext ohne Memory 61,1 %. Mit Memory liegt es in 19 von 20 Gesprächen vorn und liest im Median 77 % weniger neue Tokens pro Frage.
 
 Veröffentlichte Ergebnisse bei BEAM 1M: past.dev 90,7 %, Basira 90,6 %, OpenCrawl 89,5 %, Tideline 88,3 %, SillyMemory 86,6 %, Lobu 85,2 %, **StudioMeyer Memory 84,8 %**, MeMoon 82,2 % und Mastra 80,6 % ([Vergleich auf Hugging Face](https://huggingface.co/datasets/studiomeyer-io/studiomeyer-memory-beam-1m#published-results-of-other-memory-systems-on-beam-1m)).
 
